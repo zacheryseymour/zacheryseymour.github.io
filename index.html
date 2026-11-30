@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zachery Seymour Photography</title>
-<meta name="description" content="Wildlife and early-light photography, made in micro pockets of time. Home of the Wild Pockets series and the Zachery Seymour YouTube channel.">
+<meta name="description" content="Florida photographer Zachery Seymour: wildlife and early light, plus portraits, headshots and small events. Home of the Wild Pockets series.">
+<link rel="canonical" href="https://zacheryseymour.com/">
 <link rel="icon" type="image/png" href="favicon-photo.png">
 <link rel="apple-touch-icon" href="favicon-photo.png">
 <meta property="og:type" content="website">
@@ -16,6 +17,49 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A great blue heron holding a bluegill beside the words Wildlife and early light, made in micro pockets of time">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zacheryseymour.com/#website",
+      "url": "https://zacheryseymour.com/",
+      "name": "Zachery Seymour",
+      "publisher": {"@id": "https://zacheryseymour.com/#person"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zacheryseymour.com/#person",
+      "name": "Zachery Seymour",
+      "url": "https://zacheryseymour.com/",
+      "jobTitle": "Photographer",
+      "image": "https://zacheryseymour.com/og-photo.jpg",
+      "sameAs": [
+        "https://www.youtube.com/@zacheryseymour",
+        "https://www.instagram.com/zachseymourphotos/"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://zacheryseymour.com/#business",
+      "name": "Zachery Seymour",
+      "description": "Photographer for portraits, headshots, small events and youth team pictures.",
+      "url": "https://zacheryseymour.com/",
+      "email": "Zachseymourphotos@gmail.com",
+      "image": "https://zacheryseymour.com/og-photo.jpg",
+      "logo": "https://zacheryseymour.com/logo-ink.png",
+      "founder": {"@id": "https://zacheryseymour.com/#person"},
+      "areaServed": {"@type": "State", "name": "Florida"},
+      "knowsAbout": ["Portrait photography", "Headshots", "Event photography", "Youth sports team photos", "Wildlife photography"],
+      "sameAs": [
+        "https://www.youtube.com/@zacheryseymour",
+        "https://www.instagram.com/zachseymourphotos/"
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400&family=Kaushan+Script&display=swap" rel="stylesheet">
@@ -143,6 +187,19 @@ section.block{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
 .closing .btn{margin-top:14px}
 @media (max-width:760px){.closing{grid-template-columns:1fr}}
 
+/* What to expect */
+.faq{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 22px/1.25 var(--serif);color:var(--fg)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 22px/1 var(--sans);color:var(--muted);flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.faq .a{color:var(--muted);max-width:60ch;padding:0 0 24px}
+.faq .a p{margin:0 0 .8em}
+.faq .a p:last-child{margin:0}
+.inline-link{color:var(--fg);text-underline-offset:3px}
+
 footer{border-top:1px solid var(--line);padding:40px 0 48px}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 footer .wm .z{font-size:26px} footer .wm .s{font-size:10px}
@@ -204,7 +261,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     </div>
     <figure class="frame" style="--ar:calc(1390/1800)" data-info='{"t":"Heron and Bluegill","s":"1/250 · f/6.7 · ISO 100 · 300mm","l":"Tamron 70-300mm"}'>
       <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
-        <img src="heron-bluegill.jpg" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" fetchpriority="high">
+        <img src="heron-bluegill.jpg" srcset="heron-bluegill-1000.jpg 1000w, heron-bluegill-1200.jpg 1200w, heron-bluegill.jpg 1390w" sizes="(max-width:860px) calc(100vw - 48px), 500px" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" fetchpriority="high">
       </button>
       <figcaption><span class="ttl">Heron and Bluegill</span><span class="ro">1/250 · f/6.7 · ISO 100 · 300mm · Tamron 70-300mm</span></figcaption>
     </figure>
@@ -246,49 +303,49 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <div class="rows">
 <div class="row"><figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Eye Contact&quot;, &quot;s&quot;: &quot;1/3200 \u00b7 f/6.3 \u00b7 ISO 800 \u00b7 227mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Eye Contact larger">
-    <img src="osprey-eye-contact.jpg" width="1800" height="771" alt="An osprey soaring overhead with its wings fully spread against a clear blue sky, looking straight down at the camera" loading="lazy" decoding="async">
+    <img src="osprey-eye-contact.jpg" srcset="osprey-eye-contact-1000.jpg 1000w, osprey-eye-contact-1200.jpg 1200w, osprey-eye-contact.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 63vw, 750px" width="1800" height="771" alt="An osprey soaring overhead with its wings fully spread against a clear blue sky, looking straight down at the camera" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Eye Contact</span><span class="ro">1/3200 · f/6.3 · ISO 800 · 227mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.3997" data-info="{&quot;t&quot;: &quot;The Standoff&quot;, &quot;s&quot;: &quot;1/2000 \u00b7 f/6.3 \u00b7 ISO 500 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View The Standoff larger">
-    <img src="osprey-standoff.jpg" width="1800" height="1286" alt="Black and white: an osprey perched on a tall bare snag looking down at the camera while a crow on a lower snag faces it across the open sky" loading="lazy" decoding="async">
+    <img src="osprey-standoff.jpg" srcset="osprey-standoff-1000.jpg 1000w, osprey-standoff-1200.jpg 1200w, osprey-standoff.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 37vw, 450px" width="1800" height="1286" alt="Black and white: an osprey perched on a tall bare snag looking down at the camera while a crow on a lower snag faces it across the open sky" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">The Standoff</span><span class="ro">1/2000 · f/6.3 · ISO 500 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Through the Branches&quot;, &quot;s&quot;: &quot;1/4000 \u00b7 f/6.3 \u00b7 ISO 640 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Through the Branches larger">
-    <img src="osprey-branches.jpg" width="1800" height="1013" alt="An osprey perched among bare branches against a blue sky, framed by dark out-of-focus limbs in the foreground, its yellow eyes on the camera" loading="lazy" decoding="async">
+    <img src="osprey-branches.jpg" srcset="osprey-branches-1000.jpg 1000w, osprey-branches-1200.jpg 1200w, osprey-branches.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 73vw, 873px" width="1800" height="1013" alt="An osprey perched among bare branches against a blue sky, framed by dark out-of-focus limbs in the foreground, its yellow eyes on the camera" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Through the Branches</span><span class="ro">1/4000 · f/6.3 · ISO 640 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:0.6667" data-info="{&quot;t&quot;: &quot;First Color of Fall&quot;, &quot;s&quot;: &quot;1/2000 \u00b7 f/6.3 \u00b7 ISO 2500 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View First Color of Fall larger">
-    <img src="osprey-fall.jpg" width="1200" height="1800" alt="An osprey seen from below on a bare limb against deep blue sky, with soft yellow and orange autumn leaves blurred across the top of the frame" loading="lazy" decoding="async">
+    <img src="osprey-fall.jpg" srcset="osprey-fall-1000.jpg 1000w, osprey-fall.jpg 1200w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 27vw, 327px" width="1200" height="1800" alt="An osprey seen from below on a bare limb against deep blue sky, with soft yellow and orange autumn leaves blurred across the top of the frame" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">First Color of Fall</span><span class="ro">1/2000 · f/6.3 · ISO 2500 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Angler at Sunrise&quot;, &quot;s&quot;: &quot;1/500 \u00b7 f/18 \u00b7 ISO 160 \u00b7 123mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Angler at Sunrise larger">
-    <img src="angler-sunrise.jpg" width="1800" height="1013" alt="A small fishing boat crossing a golden lake at sunrise, the angler in silhouette, framed by dark tree trunks and hanging moss" loading="lazy" decoding="async">
+    <img src="angler-sunrise.jpg" srcset="angler-sunrise-1000.jpg 1000w, angler-sunrise-1200.jpg 1200w, angler-sunrise.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 43vw, 519px" width="1800" height="1013" alt="A small fishing boat crossing a golden lake at sunrise, the angler in silhouette, framed by dark tree trunks and hanging moss" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Angler at Sunrise</span><span class="ro">1/500 · f/18 · ISO 160 · 123mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Limpkin&quot;, &quot;s&quot;: &quot;1/160 \u00b7 f/5.6 \u00b7 ISO 100 \u00b7 221mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Limpkin larger">
-    <img src="limpkin.jpg" width="1800" height="771" alt="A speckled brown limpkin with a long curved bill standing among broad green leaves and tall reeds in warm morning light" loading="lazy" decoding="async">
+    <img src="limpkin.jpg" srcset="limpkin-1000.jpg 1000w, limpkin-1200.jpg 1200w, limpkin.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 57vw, 681px" width="1800" height="771" alt="A speckled brown limpkin with a long curved bill standing among broad green leaves and tall reeds in warm morning light" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Limpkin</span><span class="ro">1/160 · f/5.6 · ISO 100 · 221mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.6000" data-info="{&quot;t&quot;: &quot;Red-bellied Woodpecker&quot;, &quot;s&quot;: &quot;1/2000 \u00b7 f/6.3 \u00b7 ISO 1000 \u00b7 269mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Red-bellied Woodpecker larger">
-    <img src="red-bellied-woodpecker.jpg" width="1800" height="1125" alt="A red-bellied woodpecker at the end of a weathered diagonal limb against a pale blue sky" loading="lazy" decoding="async">
+    <img src="red-bellied-woodpecker.jpg" srcset="red-bellied-woodpecker-1000.jpg 1000w, red-bellied-woodpecker-1200.jpg 1200w, red-bellied-woodpecker.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 62vw, 738px" width="1800" height="1125" alt="A red-bellied woodpecker at the end of a weathered diagonal limb against a pale blue sky" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Red-bellied Woodpecker</span><span class="ro">1/2000 · f/6.3 · ISO 1000 · 269mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.0000" data-info="{&quot;t&quot;: &quot;Anhinga, Wings Open&quot;, &quot;s&quot;: &quot;1/320 \u00b7 f/6.3 \u00b7 ISO 800 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Anhinga, Wings Open larger">
-    <img src="anhinga-wings-open.jpg" width="1800" height="1800" alt="An anhinga perched in a cypress with its silver-patterned wings spread to dry and its beak open" loading="lazy" decoding="async">
+    <img src="anhinga-wings-open.jpg" srcset="anhinga-wings-open-1000.jpg 1000w, anhinga-wings-open-1200.jpg 1200w, anhinga-wings-open.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 38vw, 462px" width="1800" height="1800" alt="An anhinga perched in a cypress with its silver-patterned wings spread to dry and its beak open" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Anhinga, Wings Open</span><span class="ro">1/320 · f/6.3 · ISO 800 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
@@ -313,97 +370,97 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <div class="rows">
 <div class="row"><figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Squirrel Throne&quot;, &quot;s&quot;: &quot;1/1500 \u00b7 f/6.3 \u00b7 ISO 3200 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Squirrel Throne larger">
-    <img src="squirrel-throne.jpg" width="1800" height="1202" alt="A gray squirrel sitting in the hollow of a tree trunk, holding a piece of bread, the bark rings circling around it" loading="lazy" decoding="async">
+    <img src="squirrel-throne.jpg" srcset="squirrel-throne-1000.jpg 1000w, squirrel-throne-1200.jpg 1200w, squirrel-throne.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1202" alt="A gray squirrel sitting in the hollow of a tree trunk, holding a piece of bread, the bark rings circling around it" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Squirrel Throne</span><span class="ro">1/1500 · f/6.3 · ISO 3200 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Two Ibis&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/5.6 \u00b7 ISO 100 \u00b7 208mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Two Ibis larger">
-    <img src="two-ibis.jpg" width="1800" height="1013" alt="Two white ibis standing on a dock, their curved orange bills overlapping, against sparkling out-of-focus water" loading="lazy" decoding="async">
+    <img src="two-ibis.jpg" srcset="two-ibis-1000.jpg 1000w, two-ibis-1200.jpg 1200w, two-ibis.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 54vw, 651px" width="1800" height="1013" alt="Two white ibis standing on a dock, their curved orange bills overlapping, against sparkling out-of-focus water" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Two Ibis</span><span class="ro">1/1000 · f/5.6 · ISO 100 · 208mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Wing Span&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/5 \u00b7 ISO 125 \u00b7 134mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Wing Span larger">
-    <img src="wing-span.jpg" width="1800" height="1202" alt="A white ibis seen from behind with its wings fully spread, landing at the water&#x27;s edge, its reflection below" loading="lazy" decoding="async">
+    <img src="wing-span.jpg" srcset="wing-span-1000.jpg 1000w, wing-span-1200.jpg 1200w, wing-span.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 50vw, 599px" width="1800" height="1202" alt="A white ibis seen from behind with its wings fully spread, landing at the water&#x27;s edge, its reflection below" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Wing Span</span><span class="ro">1/1000 · f/5 · ISO 125 · 134mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.5000" data-info="{&quot;t&quot;: &quot;Wings Mantled&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/5 \u00b7 ISO 200 \u00b7 134mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Wings Mantled larger">
-    <img src="wings-mantled.jpg" width="1800" height="1200" alt="A white ibis standing in dark water with its wings raised and spread, facing right" loading="lazy" decoding="async">
+    <img src="wings-mantled.jpg" srcset="wings-mantled-1000.jpg 1000w, wings-mantled-1200.jpg 1200w, wings-mantled.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 50vw, 601px" width="1800" height="1200" alt="A white ibis standing in dark water with its wings raised and spread, facing right" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Wings Mantled</span><span class="ro">1/1000 · f/5 · ISO 200 · 134mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.3333" data-info="{&quot;t&quot;: &quot;The Piano Chap&quot;, &quot;s&quot;: &quot;1/250 \u00b7 f/9.5 \u00b7 ISO 250 \u00b7 102mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View The Piano Chap larger">
-    <img src="piano-chap.jpg" width="1800" height="1350" alt="An older man in a white cap playing a keyboard under a large oak by the water, speakers and a portable power station at his feet, apartments on the far shore" loading="lazy" decoding="async">
+    <img src="piano-chap.jpg" srcset="piano-chap-1000.jpg 1000w, piano-chap-1200.jpg 1200w, piano-chap.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 43vw, 514px" width="1800" height="1350" alt="An older man in a white cap playing a keyboard under a large oak by the water, speakers and a portable power station at his feet, apartments on the far shore" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">The Piano Chap</span><span class="ro">1/250 · f/9.5 · ISO 250 · 102mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.7787" data-info="{&quot;t&quot;: &quot;Two Benches&quot;, &quot;s&quot;: &quot;Sony ZV-E10&quot;, &quot;l&quot;: &quot;&quot;}">
   <button class="frame-open" type="button" aria-label="View Two Benches larger">
-    <img src="two-benches.jpg" width="1800" height="1012" alt="Black and white: a concrete bench at the flooded shoreline, with a second bench beyond it half submerged beneath moss-draped trees" loading="lazy" decoding="async">
+    <img src="two-benches.jpg" srcset="two-benches-1000.jpg 1000w, two-benches-1200.jpg 1200w, two-benches.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 57vw, 686px" width="1800" height="1012" alt="Black and white: a concrete bench at the flooded shoreline, with a second bench beyond it half submerged beneath moss-draped trees" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Two Benches</span><span class="ro">Sony ZV-E10</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:0.7144" data-info="{&quot;t&quot;: &quot;Anhinga Drying&quot;, &quot;s&quot;: &quot;1/500 \u00b7 f/6.3 \u00b7 ISO 320 \u00b7 187mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Anhinga Drying larger">
-    <img src="anhinga-drying.jpg" width="1286" height="1800" alt="An anhinga standing on the edge of a dock with its silver-patterned wings held open to dry, tail dipping toward the water" loading="lazy" decoding="async">
+    <img src="anhinga-drying.jpg" srcset="anhinga-drying-1000.jpg 1000w, anhinga-drying-1200.jpg 1200w, anhinga-drying.jpg 1286w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 29vw, 344px" width="1286" height="1800" alt="An anhinga standing on the edge of a dock with its silver-patterned wings held open to dry, tail dipping toward the water" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Anhinga Drying</span><span class="ro">1/500 · f/6.3 · ISO 320 · 187mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Between the Pilings&quot;, &quot;s&quot;: &quot;1/500 \u00b7 f/6.3 \u00b7 ISO 250 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Between the Pilings larger">
-    <img src="between-the-pilings.jpg" width="1800" height="1013" alt="An anhinga on a floating dock with its wings spread, framed between two wooden pilings" loading="lazy" decoding="async">
+    <img src="between-the-pilings.jpg" srcset="between-the-pilings-1000.jpg 1000w, between-the-pilings-1200.jpg 1200w, between-the-pilings.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 71vw, 856px" width="1800" height="1013" alt="An anhinga on a floating dock with its wings spread, framed between two wooden pilings" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Between the Pilings</span><span class="ro">1/500 · f/6.3 · ISO 250 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.5748" data-info="{&quot;t&quot;: &quot;Runner&quot;, &quot;s&quot;: &quot;1/1500 \u00b7 f/6.3 \u00b7 ISO 250 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Runner larger">
-    <img src="runner.jpg" width="1800" height="1143" alt="A man in a dark jacket sitting at the end of a wooden dock above sparkling blue water" loading="lazy" decoding="async">
+    <img src="runner.jpg" srcset="runner-1000.jpg 1000w, runner-1200.jpg 1200w, runner.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 50vw, 595px" width="1800" height="1143" alt="A man in a dark jacket sitting at the end of a wooden dock above sparkling blue water" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Runner</span><span class="ro">1/1500 · f/6.3 · ISO 250 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.6000" data-info="{&quot;t&quot;: &quot;Ibis in the Light&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/4.5 \u00b7 ISO 1000 \u00b7 95mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Ibis in the Light larger">
-    <img src="ibis-in-the-light.jpg" width="1800" height="1125" alt="A white ibis probing the grass with its long orange bill, lit by a patch of low sun" loading="lazy" decoding="async">
+    <img src="ibis-in-the-light.jpg" srcset="ibis-in-the-light-1000.jpg 1000w, ibis-in-the-light-1200.jpg 1200w, ibis-in-the-light.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 50vw, 605px" width="1800" height="1125" alt="A white ibis probing the grass with its long orange bill, lit by a patch of low sun" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Ibis in the Light</span><span class="ro">1/1000 · f/4.5 · ISO 1000 · 95mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.5000" data-info="{&quot;t&quot;: &quot;End of Ramp&quot;, &quot;s&quot;: &quot;1/1250 \u00b7 f/5 \u00b7 ISO 250 \u00b7 134mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View End of Ramp larger">
-    <img src="end-of-ramp.jpg" width="1800" height="1200" alt="An End of Ramp sign and a row of weathered pilings standing in choppy high water" loading="lazy" decoding="async">
+    <img src="end-of-ramp.jpg" srcset="end-of-ramp-1000.jpg 1000w, end-of-ramp-1200.jpg 1200w, end-of-ramp.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1200" alt="An End of Ramp sign and a row of weathered pilings standing in choppy high water" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">End of Ramp</span><span class="ro">1/1250 · f/5 · ISO 250 · 134mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;High Water&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/5 \u00b7 ISO 160 \u00b7 123mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View High Water larger">
-    <img src="high-water.jpg" width="1800" height="1013" alt="A white ibis walking along a dock that disappears under floodwater" loading="lazy" decoding="async">
+    <img src="high-water.jpg" srcset="high-water-1000.jpg 1000w, high-water-1200.jpg 1200w, high-water.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 54vw, 651px" width="1800" height="1013" alt="A white ibis walking along a dock that disappears under floodwater" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">High Water</span><span class="ro">1/1000 · f/5 · ISO 160 · 123mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:1.6000" data-info="{&quot;t&quot;: &quot;Ibis Strut&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/5 \u00b7 ISO 160 \u00b7 134mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Ibis Strut larger">
-    <img src="ibis-strut.jpg" width="1800" height="1125" alt="A white ibis striding along the muddy shore with both wings raised in a V, its reflection in the water below" loading="lazy" decoding="async">
+    <img src="ibis-strut.jpg" srcset="ibis-strut-1000.jpg 1000w, ibis-strut-1200.jpg 1200w, ibis-strut.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 62vw, 738px" width="1800" height="1125" alt="A white ibis striding along the muddy shore with both wings raised in a V, its reflection in the water below" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Ibis Strut</span><span class="ro">1/1000 · f/5 · ISO 160 · 134mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.0000" data-info="{&quot;t&quot;: &quot;Gallinule Under Moss&quot;, &quot;s&quot;: &quot;1/250 \u00b7 f/6.3 \u00b7 ISO 2000 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Gallinule Under Moss larger">
-    <img src="gallinule-under-moss.jpg" width="1800" height="1800" alt="A common gallinule swimming beneath hanging moss among green reflections" loading="lazy" decoding="async">
+    <img src="gallinule-under-moss.jpg" srcset="gallinule-under-moss-1000.jpg 1000w, gallinule-under-moss-1200.jpg 1200w, gallinule-under-moss.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 38vw, 462px" width="1800" height="1800" alt="A common gallinule swimming beneath hanging moss among green reflections" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Gallinule Under Moss</span><span class="ro">1/250 · f/6.3 · ISO 2000 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:2.0548" data-info="{&quot;t&quot;: &quot;Hunting Heron&quot;, &quot;s&quot;: &quot;1/250 \u00b7 f/6.7 \u00b7 ISO 100 \u00b7 179mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Hunting Heron larger">
-    <img src="hunting-heron.jpg" width="1800" height="876" alt="A great blue heron wading in profile through shallow water at the grassy edge" loading="lazy" decoding="async">
+    <img src="hunting-heron.jpg" srcset="hunting-heron-1000.jpg 1000w, hunting-heron-1200.jpg 1200w, hunting-heron.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 47vw, 562px" width="1800" height="876" alt="A great blue heron wading in profile through shallow water at the grassy edge" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Hunting Heron</span><span class="ro">1/250 · f/6.7 · ISO 100 · 179mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Deck Gap&quot;, &quot;s&quot;: &quot;1/400 \u00b7 f/6.3 \u00b7 ISO 100 \u00b7 270mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Deck Gap larger">
-    <img src="deck-gap.jpg" width="1800" height="771" alt="A small brown anole peeking up from a gap between concrete deck planks" loading="lazy" decoding="async">
+    <img src="deck-gap.jpg" srcset="deck-gap-1000.jpg 1000w, deck-gap-1200.jpg 1200w, deck-gap.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 53vw, 638px" width="1800" height="771" alt="A small brown anole peeking up from a gap between concrete deck planks" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Deck Gap</span><span class="ro">1/400 · f/6.3 · ISO 100 · 270mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
@@ -425,37 +482,37 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <div class="rows">
 <div class="row"><figure class="frame " style="--ar:0.7500" data-info="{&quot;t&quot;: &quot;Pileated Woodpecker&quot;, &quot;s&quot;: &quot;1/200 \u00b7 f/4 \u00b7 ISO 500 \u00b7 105mm&quot;, &quot;l&quot;: &quot;Sony 18-105mm f/4 G&quot;}">
   <button class="frame-open" type="button" aria-label="View Pileated Woodpecker larger">
-    <img src="woodpecker.jpg" width="1350" height="1800" alt="A pileated woodpecker with a red crest clinging to a weathered tree trunk beside green leaves" loading="lazy" decoding="async">
+    <img src="woodpecker.jpg" srcset="woodpecker-1000.jpg 1000w, woodpecker-1200.jpg 1200w, woodpecker.jpg 1350w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 19vw, 230px" width="1350" height="1800" alt="A pileated woodpecker with a red crest clinging to a weathered tree trunk beside green leaves" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Pileated Woodpecker</span><span class="ro">1/200 · f/4 · ISO 500 · 105mm</span><span class="ro lens">Sony 18-105mm f/4 G</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:0.6678" data-info="{&quot;t&quot;: &quot;Great Egret&quot;, &quot;s&quot;: &quot;1/1000 \u00b7 f/6.7 \u00b7 ISO 400 \u00b7 273mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Great Egret larger">
-    <img src="egret.jpg" width="1202" height="1800" alt="A great egret standing in tall grass with prey in its bill" loading="lazy" decoding="async">
+    <img src="egret.jpg" srcset="egret-1000.jpg 1000w, egret.jpg 1202w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 17vw, 205px" width="1202" height="1800" alt="A great egret standing in tall grass with prey in its bill" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Great Egret</span><span class="ro">1/1000 · f/6.7 · ISO 400 · 273mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Water Lily&quot;, &quot;s&quot;: &quot;1/1500 \u00b7 f/4.5 \u00b7 ISO 100 \u00b7 145mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Water Lily larger">
-    <img src="water-lily.jpg" width="1800" height="1202" alt="A white water lily blooming among lily pads on dark blue water" loading="lazy" decoding="async">
+    <img src="water-lily.jpg" srcset="water-lily-1000.jpg 1000w, water-lily-1200.jpg 1200w, water-lily.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 38vw, 459px" width="1800" height="1202" alt="A white water lily blooming among lily pads on dark blue water" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Water Lily</span><span class="ro">1/1500 · f/4.5 · ISO 100 · 145mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:0.9994" data-info="{&quot;t&quot;: &quot;Bloom&quot;, &quot;s&quot;: &quot;1/4000 \u00b7 f/1.8 \u00b7 ISO 100 \u00b7 35mm&quot;, &quot;l&quot;: &quot;Sony 35mm f/1.8&quot;}">
   <button class="frame-open" type="button" aria-label="View Bloom larger">
-    <img src="bloom.jpg" width="1799" height="1800" alt="A round magenta flower head on a thin stem against a soft blue and white sky" loading="lazy" decoding="async">
+    <img src="bloom.jpg" srcset="bloom-1000.jpg 1000w, bloom-1200.jpg 1200w, bloom.jpg 1799w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 26vw, 306px" width="1799" height="1800" alt="A round magenta flower head on a thin stem against a soft blue and white sky" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Bloom</span><span class="ro">1/4000 · f/1.8 · ISO 100 · 35mm</span><span class="ro lens">Sony 35mm f/1.8</span></figcaption>
 </figure></div>
 <div class="row"><figure class="frame " style="--ar:3.1972" data-info="{&quot;t&quot;: &quot;Kite Day&quot;, &quot;s&quot;: &quot;Sony ZV-E10&quot;, &quot;l&quot;: &quot;&quot;}">
   <button class="frame-open" type="button" aria-label="View Kite Day larger">
-    <img src="kite.jpg" width="1800" height="563" alt="A kiteboarder skimming across choppy dark blue water, an orange kite high on the left above a tree-lined shore" loading="lazy" decoding="async">
+    <img src="kite.jpg" srcset="kite-1000.jpg 1000w, kite-1200.jpg 1200w, kite.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 80vw, 960px" width="1800" height="563" alt="A kiteboarder skimming across choppy dark blue water, an orange kite high on the left above a tree-lined shore" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Kite Day</span><span class="ro">Sony ZV-E10</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:0.8000" data-info="{&quot;t&quot;: &quot;Water Hyacinth&quot;, &quot;s&quot;: &quot;1/500 \u00b7 f/6.3 \u00b7 ISO 100 \u00b7 300mm&quot;, &quot;l&quot;: &quot;Tamron 70-300mm&quot;}">
   <button class="frame-open" type="button" aria-label="View Water Hyacinth larger">
-    <img src="hyacinth.jpg" width="1440" height="1800" alt="A purple water hyacinth flower with a yellow spot, close up against green leaves" loading="lazy" decoding="async">
+    <img src="hyacinth.jpg" srcset="hyacinth-1000.jpg 1000w, hyacinth-1200.jpg 1200w, hyacinth.jpg 1440w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 20vw, 240px" width="1440" height="1800" alt="A purple water hyacinth flower with a yellow spot, close up against green leaves" loading="lazy" decoding="async">
   </button>
   <figcaption><span class="ttl">Water Hyacinth</span><span class="ro">1/500 · f/6.3 · ISO 100 · 300mm</span><span class="ro lens">Tamron 70-300mm</span></figcaption>
 </figure></div>
@@ -496,7 +553,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <div>
       <p class="label">Now booking</p>
       <h3>Prints <em style="font-style:italic">and</em> events</h3>
-      <p>I'm now booking a limited number of events and portrait sessions: birthdays, gatherings, small occasions, and portraits indoors or out. Email me for availability. Wild Pockets is headed for a book, and prints of the strongest frames will follow.</p>
+      <p>I'm now booking a limited number of events and portrait sessions: birthdays, gatherings, small occasions, and portraits indoors or out. Email me for availability, and see <a class="inline-link" href="#expect">what to expect</a>. Wild Pockets is headed for a book, and prints of the strongest frames will follow.</p>
     </div>
     <div>
       <p class="label">Contact</p>
@@ -507,6 +564,49 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
         <a class="btn line" href="https://www.youtube.com/@zacheryseymour" rel="noopener">youtube.com/@zacheryseymour</a>
         <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="expect">
+  <div class="wrap split">
+    <div>
+      <p class="label">What to expect</p>
+      <h2>Booking, <em>start to gallery.</em></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What do you photograph?</summary>
+        <div class="a"><p>Portraits (individuals, couples, families and seniors), headshots, including team headshots at your office, small events like birthdays, showers, church, nonprofit and evening business events, and youth team picture days.</p></div>
+      </details>
+      <details>
+        <summary>How do I book?</summary>
+        <div class="a"><p>Email me with the date, the kind of shoot and how many people. I'll reply with availability and my price guide. A short agreement and a retainer reserve your date; the balance is due before your gallery is delivered.</p></div>
+      </details>
+      <details>
+        <summary>When do I get my photos?</summary>
+        <div class="a"><p>Sessions get a sneak peek within 72 hours and the full gallery within 14 days. Events are delivered within 7 days and team picture days within 10. Galleries stay online for 60 days, so download them when they arrive.</p></div>
+      </details>
+      <details>
+        <summary>What if it rains?</summary>
+        <div class="a"><p>Outdoor sessions reschedule free for weather. I watch the forecast and make the call up to 2 hours before, so you're never guessing.</p></div>
+      </details>
+      <details>
+        <summary>What should we wear?</summary>
+        <div class="a"><p>Solid or muted colors and no large logos. For groups, coordinate rather than match: a shared palette reads better than identical shirts.</p></div>
+      </details>
+      <details>
+        <summary>Can I print the photos?</summary>
+        <div class="a"><p>Yes. Every gallery comes with a personal print release, so you can print at any lab and share them on your own social media.</p></div>
+      </details>
+      <details>
+        <summary>How do you handle photos of kids?</summary>
+        <div class="a"><p>A parent or guardian stays for the whole session. Children's names, schools, teams and locations are never posted with any photo, and nothing showing a child goes online without a signed parent release.</p></div>
+      </details>
+      <details>
+        <summary>Do you travel?</summary>
+        <div class="a"><p>Travel within 30 miles is included. Farther is fine too; I'll quote the mileage before you book.</p></div>
+      </details>
     </div>
   </div>
 </section>

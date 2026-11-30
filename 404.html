@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Zachery Seymour</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon-photo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E5484D;--bg:#0E1113;--fg:#ECEEEA;--muted:#8D9695;--faint:#5E6766;--line:#22292B;--logo-ink:none;--logo-light:block;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F3F3EE;--fg:#15191A;--muted:#5D6563;--faint:#8E9592;--line:#D9DAD3;--logo-ink:block;--logo-light:none;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F3F3EE;--fg:#15191A;--muted:#5D6563;--faint:#8E9592;--line:#D9DAD3;--logo-ink:block;--logo-light:none;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font:400 16px/1.7 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:32px 20px}
+main{max-width:520px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.logo{width:64px;height:auto}
+.logo.ink{display:var(--logo-ink)}.logo.light{display:var(--logo-light)}
+.code{font:400 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--faint);margin:28px 0 10px;letter-spacing:.04em}
+h1{font:400 clamp(36px,7vw,56px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+h1 em{font-style:italic}
+p{color:var(--muted);margin:18px 0 32px}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 11.5px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:17px 24px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--fg)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+</style>
+<script>
+try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+</script>
+</head>
+<body>
+<main>
+  <img class="logo ink" src="/logo-ink.png" width="249" height="256" alt="">
+  <img class="logo light" src="/logo-light.png" width="249" height="256" alt="">
+  <p class="code">404 · 1/250 · f/8 · nothing in frame</p>
+  <h1>This one <em>flew off.</em></h1>
+  <p>The page you were looking for isn't here. The photographs are back on the home page.</p>
+  <a class="btn" href="/"><span class="dot" aria-hidden="true"></span>Back to the photographs</a>
+</main>
+</body>
+</html>
