@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zachery Seymour Photography</title>
-<meta name="description" content="Florida photographer Zachery Seymour: wildlife and early light, plus portraits, headshots and small events. Home of the Wild Pockets series.">
+<title>Family Portraits and Headshots in Central Florida | Zachery Seymour Photography</title>
+<meta name="description" content="Central Florida photographer for family, couples and senior portraits, headshots, small events and youth team picture days. Clear prices, a sneak peek within 72 hours, and a reply the same day or the next.">
 <link rel="canonical" href="https://zacheryseymour.com/">
 <link rel="icon" type="image/png" href="favicon-photo.png">
 <link rel="apple-touch-icon" href="favicon-photo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zacheryseymour.com/">
-<meta property="og:title" content="Zachery Seymour Photography">
-<meta property="og:description" content="Florida photographer for portraits, headshots, small events and youth team picture days. Clear prices, a 72-hour sneak peek, and the Wild Pockets wildlife series.">
+<meta property="og:title" content="Family portraits that wait for the real moment | Zachery Seymour Photography">
+<meta property="og:description" content="Central Florida photographer for family, couples and senior portraits, headshots, small events and youth team picture days. Clear prices and a sneak peek within 72 hours.">
 <meta property="og:image" content="https://zacheryseymour.com/og-photo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A great blue heron holding a bluegill beside the words Wildlife and early light, made in micro pockets of time">
+<meta property="og:image:alt" content="A great blue heron holding a bluegill, beside the Zachery Seymour logo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
       "@type": "ProfessionalService",
       "@id": "https://zacheryseymour.com/#business",
       "name": "Zachery Seymour",
-      "description": "Photographer for portraits, headshots, small events and youth team pictures.",
+      "description": "Central Florida photographer for family, couples and senior portraits, headshots, small events and youth team picture days.",
       "url": "https://zacheryseymour.com/",
       "email": "Zachseymourphotos@gmail.com",
       "telephone": "+1-321-274-8672",
@@ -53,7 +53,7 @@
       "image": "https://zacheryseymour.com/og-photo.jpg",
       "logo": "https://zacheryseymour.com/logo-ink.png",
       "founder": {"@id": "https://zacheryseymour.com/#person"},
-      "areaServed": {"@type": "State", "name": "Florida"},
+      "areaServed": {"@type": "Place", "name": "Central Florida"},
       "knowsAbout": ["Portrait photography", "Headshots", "Event photography", "Youth sports team photos", "Wildlife photography"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -249,6 +249,49 @@ section.block{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
 .launch-strip:hover{background:var(--fg);color:var(--bg)}
 .launch-strip .pips{gap:6px}
 .launch-strip .pip{width:8px;height:8px}
+.launch .lthen{font-size:15.5px;opacity:.85;margin-top:10px}
+.launch .lnote{font-size:13.5px;opacity:.75;margin:0;max-width:30ch;line-height:1.5}
+.micro{font:400 13px/1.5 var(--sans);color:var(--muted);margin:18px 0 0;letter-spacing:.01em}
+.seeprices[hidden]{display:none}
+.seeprices{display:inline-block;margin-top:22px;font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);text-underline-offset:4px}
+
+/* Quiet repeat of the booking ask between portfolio sections */
+.nudge{margin:clamp(40px,5vw,64px) 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.nudge p{margin:0;font:italic 400 clamp(20px,1.8vw,24px)/1.4 var(--serif);color:var(--fg)}
+.nudge a{font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--fg);text-underline-offset:4px;display:inline-flex;align-items:center;gap:9px;padding:8px 0}
+
+/* Booking: steps + inquiry form */
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"head form" "steps form";gap:0 clamp(40px,6vw,96px);align-items:start}
+.bhead{grid-area:head}.bsteps{grid-area:steps}.bform{grid-area:form;padding-top:6px}
+@media (max-width:860px){.book{grid-template-columns:1fr;grid-template-areas:"head" "form" "steps"}.bform{padding-top:30px}.bsteps{margin-top:20px}}
+.fmsg:empty{margin-top:-22px}
+.steps{list-style:none;margin:34px 0 0;padding:0;counter-reset:s}
+.steps li{border-top:1px solid var(--line);padding:20px 0 22px;display:grid;grid-template-columns:40px 1fr;gap:0 8px;counter-increment:s}
+.steps li::before{content:counter(s);font:italic 400 24px/1.1 var(--serif);color:var(--faint)}
+.steps h3{font-size:23px;margin:0 0 6px}
+.steps p{color:var(--muted);margin:0;font-size:15.5px;max-width:44ch}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.form .full{grid-column:1/-1}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+.field label{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field label small{font:400 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:none;color:var(--faint);margin-left:6px}
+.field input,.field select,.field textarea{width:100%;box-sizing:border-box;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--muted);border-radius:0;padding:10px 0 11px;font:400 17px/1.4 var(--sans);-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;cursor:pointer}
+.field select option{color:#15191A;background:#F3F3EE}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--fg);box-shadow:0 1px 0 0 var(--fg)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.form .cta{margin-top:4px}
+.form button.btn{cursor:pointer;font-family:var(--sans);background:transparent;color:var(--fg)}
+.form button.btn.solid{background:var(--fg);color:var(--bg)}
+.form button.btn.solid:hover{background:transparent;color:var(--fg)}
+.form button.btn.line:hover{background:var(--fg);color:var(--bg)}
+.fnote{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55}
+.fnote button{all:unset;cursor:pointer;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.fmsg{font-size:14px;color:var(--fg);margin:0;min-height:1.5em}
+.direct{margin-top:clamp(36px,4vw,52px);padding-top:24px;border-top:1px solid var(--line)}
+.direct .cta{margin-top:14px}
+.direct .btn{text-transform:none;letter-spacing:.04em;font-size:13px}
 
 footer{border-top:1px solid var(--line);padding:40px 0 48px}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -281,12 +324,11 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       <span class="wm"><span class="z">Zachery</span><span class="s">SEYMOUR</span></span>
     </a>
     <nav class="nav" aria-label="Sections">
-      <a class="l" href="#pricing">Prices</a>
       <a class="l" href="#people">People</a>
-      <a class="l" href="#latest">Latest</a>
+      <a class="l" href="#pricing">Prices</a>
+      <a class="l" href="#expect">FAQ</a>
+      <a class="l" href="#latest">Wildlife</a>
       <a class="l" href="#wild-pockets">Wild Pockets</a>
-      <a class="l" href="#gallery">Gallery</a>
-      <a class="l" href="#channel">Channel</a>
       <a class="l" href="#about">About</a>
       <button class="theme" type="button" id="themeBtn" aria-label="Switch light or dark mode">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
@@ -301,14 +343,14 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <div class="wrap">
     <div class="text">
       <p class="label">Zachery Seymour Photography</p>
-      <h1 class="display">Wildlife and early light, found in the <em>gaps of an ordinary week.</em></h1>
-      <p class="lede">I photograph people the way I photograph wildlife: patiently, waiting for the real moment. Now booking portraits, headshots, small events and team picture days.</p>
+      <h1 class="display">Family portraits that wait <em>for the real moment.</em></h1>
+      <p class="lede">I photograph people the way I photograph wildlife: patiently. Family, couples and senior sessions, headshots, small events and team picture days in Central Florida.</p>
       <div class="cta">
-        <a class="btn solid" href="#contact"><span class="dot" aria-hidden="true"></span>Book a session</a>
-        <a class="btn line" href="https://www.youtube.com/@zacheryseymour" rel="noopener">Watch on YouTube</a>
+        <a class="btn solid" href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a>
       </div>
+      <p class="micro">I reply the same day or the next &nbsp;·&nbsp; Air Force veteran</p>
       <a class="launch-strip" href="#pricing" data-launch-strip><span class="pips" data-pips aria-hidden="true"></span><span data-launch-strip-text>Launch rate: 5 of 5 family sessions left at $199</span></a>
-      <p class="handle">youtube.com/@zacheryseymour &nbsp;·&nbsp; first episodes in production</p>
+      <a class="seeprices" href="#pricing" data-see-prices hidden>See prices</a>
     </div>
     <figure class="frame" style="--ar:calc(1390/1800)" data-info='{"t": "Heron and Bluegill"}'>
       <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
@@ -318,6 +360,42 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     </figure>
   </div>
 </section>
+
+<section class="block" id="people">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="label">People</p>
+        <h2>Practice day, <em>between the plays.</em></h2>
+      </div>
+      <div>
+        <p class="body" style="margin-top:8px">A youth football practice: the catches, the glances, and the coaching in between. Shared with signed parent releases. The same eye goes into every family session, headshot and team picture day.</p>
+      </div>
+    </div>
+    <div class="rows">
+<div class="row"><figure class="frame " style="--ar:1.2498" data-info="{&quot;t&quot;: &quot;Full Flight&quot;}">
+  <button class="frame-open" type="button" aria-label="View Full Flight larger">
+    <img src="full-flight.jpg" srcset="full-flight-1000.jpg 1000w, full-flight-1200.jpg 1200w, full-flight.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 33vw, 400px" width="1800" height="1440" alt="A young receiver fully airborne across a turf field, arms stretched toward a football arriving from the right" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Full Flight</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.5000" data-info="{&quot;t&quot;: &quot;The Glance&quot;}">
+  <button class="frame-open" type="button" aria-label="View The Glance larger">
+    <img src="the-glance.jpg" srcset="the-glance-1000.jpg 1000w, the-glance-1200.jpg 1200w, the-glance.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 40vw, 480px" width="1800" height="1200" alt="A young player in pink gloves cradles a football and glances sideways at the camera while a teammate lies face down on the turf behind him" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">The Glance</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.0000" data-info="{&quot;t&quot;: &quot;Play Sheet&quot;}">
+  <button class="frame-open" type="button" aria-label="View Play Sheet larger">
+    <img src="play-sheet.jpg" srcset="play-sheet-1000.jpg 1000w, play-sheet-1200.jpg 1200w, play-sheet.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 27vw, 320px" width="1800" height="1800" alt="A coach in a wide straw hat shows a play sheet to a young player, who studies it with his head down" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Play Sheet</span></figcaption>
+</figure></div>
+    </div>
+    <div class="nudge"><p>Planning a family session or a team picture day?</p><a href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a></div>
+  </div>
+</section>
+
 
 <section class="block" id="pricing">
   <div class="wrap">
@@ -334,14 +412,16 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       <div>
         <p class="label">Launch rate</p>
         <h3>First 5 family sessions</h3>
-        <p class="lprice">$199 <s><span class="sr">regularly </span>$250</s></p>
-        <p>Same hour, same 25+ edited images, same private gallery as the full-price session. When the five are booked, the launch rate ends.</p>
+        <p class="lprice">$199</p>
+        <p class="lthen">per session for the first five, then $250.</p>
+        <p>Same hour, same 25+ edited images, same private gallery. When the five are booked, the launch rate ends.</p>
       </div>
       <div class="spots">
         <div class="pips" data-pips aria-hidden="true"></div>
         <div class="count" data-launch-count>5 of 5 spots left</div>
-        <a class="btn" href="#contact">Claim a spot</a>
+        <a class="btn" href="#contact" data-pick="launch">Claim a spot</a>
         <a class="ltel" href="sms:+13212748672">or text (321) 274-8672</a>
+        <p class="lnote">Free weather reschedule, called up to 2 hours before.</p>
       </div>
     </div>
     <div class="prices">
@@ -372,22 +452,51 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
 </section>
 
 <section class="block" id="contact">
-  <div class="wrap closing">
-    <div>
+  <div class="wrap book">
+    <div class="bhead">
       <p class="label">Now booking</p>
-      <h3>Sessions <em style="font-style:italic">and</em> events</h3>
-      <p>I'm now booking a limited number of events and portrait sessions: birthdays, gatherings, small occasions, and portraits indoors or out. Email me for availability, and see <a class="inline-link" href="#expect">what to expect</a>. Wild Pockets is headed for a book, and prints of the strongest frames will follow.</p>
+      <h2>Check <em>my date.</em></h2>
     </div>
-    <div>
-      <p class="label">Contact</p>
-      <h3>Get in touch</h3>
-      <p>For bookings, prints or questions, email, call or text me. Honest critique is always welcome on the channel.</p>
-      <div class="cta" style="margin-top:6px">
-        <a class="btn solid" style="text-transform:none;letter-spacing:.04em;font-size:13px" href="mailto:Zachseymourphotos@gmail.com"><span class="dot" aria-hidden="true"></span>Zachseymourphotos@gmail.com</a>
-        <a class="btn line" style="text-transform:none;letter-spacing:.04em;font-size:13px" href="sms:+13212748672">Text (321) 274-8672</a>
-        <a class="btn line" style="text-transform:none;letter-spacing:.04em;font-size:13px" href="tel:+13212748672">Call (321) 274-8672</a>
-        <a class="btn line" href="https://www.youtube.com/@zacheryseymour" rel="noopener">youtube.com/@zacheryseymour</a>
-        <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
+    <div class="bsteps">
+      <ol class="steps">
+        <li><div><h3>Tell me your date</h3><p>Send the short form, or text or call. I reply the same day or the next with availability.</p></div></li>
+        <li><div><h3>Reserve it</h3><p>A short agreement and a retainer hold your date: 30% for sessions, 50% for events, paid by card, debit or bank transfer through a secure invoice.</p></div></li>
+        <li><div><h3>Get your photos</h3><p>A sneak peek within 72 hours and the full gallery within 14 days, with a personal print release. Events arrive within 7 days.</p></div></li>
+      </ol>
+      <p class="body" style="margin-top:26px">Questions first? See <a class="inline-link" href="#expect">what to expect</a>.</p>
+    </div>
+    <div class="bform">
+      <form class="form" id="inquire" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-type">What are you booking?</label>
+          <select id="f-type" name="type" required>
+            <option value="">Choose one</option>
+            <option value="launch" data-launch-option>Family session, launch rate ($199)</option>
+            <option>Family or couples session</option>
+            <option>Senior session</option>
+            <option>Headshot</option>
+            <option>Small event</option>
+            <option>Youth team picture day</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="field"><label for="f-date">Date <small>or a few options</small></label><input id="f-date" name="date" type="text" placeholder="A Saturday in March, or flexible" required></div>
+        <div class="field"><label for="f-people">How many people? <small>optional</small></label><input id="f-people" name="people" type="text" inputmode="numeric" placeholder="4"></div>
+        <div class="field full"><label for="f-notes">Anything else? <small>optional</small></label><textarea id="f-notes" name="notes" placeholder="The occasion, a location you like, questions"></textarea></div>
+        <div class="full cta">
+          <button class="btn solid" type="button" data-send="email"><span class="dot" aria-hidden="true"></span>Send by email</button>
+          <button class="btn line" type="button" data-send="text">Send by text</button>
+        </div>
+        <p class="fmsg full" id="f-msg" role="status" aria-live="polite"></p>
+        <p class="fnote full">This opens your own email or texting app with your answers filled in, so you can check them before anything is sent. Nothing is stored on this site. No mail app? <button type="button" data-send="copy">Copy the message</button> and send it to Zachseymourphotos@gmail.com.</p>
+      </form>
+      <div class="direct">
+        <p class="label" style="margin-bottom:0">Or reach me directly</p>
+        <div class="cta">
+          <a class="btn solid" href="mailto:Zachseymourphotos@gmail.com"><span class="dot" aria-hidden="true"></span>Zachseymourphotos@gmail.com</a>
+          <a class="btn line" href="sms:+13212748672">Text (321) 274-8672</a>
+          <a class="btn line" href="tel:+13212748672">Call (321) 274-8672</a>
+          <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
+        </div>
       </div>
     </div>
   </div>
@@ -406,7 +515,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       </details>
       <details>
         <summary>How do I book?</summary>
-        <div class="a"><p>Email or text me with the date, the kind of shoot and how many people, and I'll reply with availability. A short agreement and a retainer (30% for sessions, 50% for events) reserve your date; the balance is due before your gallery is delivered.</p></div>
+        <div class="a"><p>Use the <a class="inline-link" href="#contact">booking form</a>, or email or text me with the date, the kind of shoot and how many people. I reply the same day or the next with availability. A short agreement and a retainer (30% for sessions, 50% for events) reserve your date; the balance is due before your gallery is delivered.</p></div>
       </details>
       <details>
         <summary>How do I pay?</summary>
@@ -425,6 +534,10 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
         <div class="a"><p>Solid or muted colors and no large logos. For groups, coordinate rather than match: a shared palette reads better than identical shirts.</p></div>
       </details>
       <details>
+        <summary>Can you suggest a location?</summary>
+        <div class="a"><p>Yes. Tell me the feel you want and I'll suggest a few spots with good light for your time of day. Some places charge a fee or need permission for photos. Those fees are yours, and I'll flag them before you book so there are no surprises.</p></div>
+      </details>
+      <details>
         <summary>Can I print the photos?</summary>
         <div class="a"><p>Yes. Every gallery comes with a personal print release, so you can print at any lab and share them on your own social media.</p></div>
       </details>
@@ -434,42 +547,8 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       </details>
       <details>
         <summary>Do you travel?</summary>
-        <div class="a"><p>Travel within 30 miles is included. Farther is fine too; I'll quote the mileage before you book.</p></div>
+        <div class="a"><p>I'm based in Central Florida, and travel within 30 miles is included. Farther is fine too; I'll quote the mileage before you book.</p></div>
       </details>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="people">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">People</p>
-        <h2>Practice day, <em>between the plays.</em></h2>
-      </div>
-      <div>
-        <p class="body" style="margin-top:8px">A youth football practice: the catches, the glances, and the coaching in between. Shared with signed parent releases.</p>
-      </div>
-    </div>
-    <div class="rows">
-<div class="row"><figure class="frame " style="--ar:1.2498" data-info="{&quot;t&quot;: &quot;Full Flight&quot;}">
-  <button class="frame-open" type="button" aria-label="View Full Flight larger">
-    <img src="full-flight.jpg" srcset="full-flight-1000.jpg 1000w, full-flight-1200.jpg 1200w, full-flight.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 33vw, 400px" width="1800" height="1440" alt="A young receiver fully airborne across a turf field, arms stretched toward a football arriving from the right" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">Full Flight</span></figcaption>
-</figure>
-<figure class="frame " style="--ar:1.5000" data-info="{&quot;t&quot;: &quot;The Glance&quot;}">
-  <button class="frame-open" type="button" aria-label="View The Glance larger">
-    <img src="the-glance.jpg" srcset="the-glance-1000.jpg 1000w, the-glance-1200.jpg 1200w, the-glance.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 40vw, 480px" width="1800" height="1200" alt="A young player in pink gloves cradles a football and glances sideways at the camera while a teammate lies face down on the turf behind him" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">The Glance</span></figcaption>
-</figure>
-<figure class="frame " style="--ar:1.0000" data-info="{&quot;t&quot;: &quot;Play Sheet&quot;}">
-  <button class="frame-open" type="button" aria-label="View Play Sheet larger">
-    <img src="play-sheet.jpg" srcset="play-sheet-1000.jpg 1000w, play-sheet-1200.jpg 1200w, play-sheet.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 27vw, 320px" width="1800" height="1800" alt="A coach in a wide straw hat shows a play sheet to a young player, who studies it with his head down" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">Play Sheet</span></figcaption>
-</figure></div>
     </div>
   </div>
 </section>
@@ -478,11 +557,12 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <div class="wrap">
     <div class="split">
       <div>
-        <p class="label">Latest</p>
+        <p class="label">Wildlife</p>
         <h2>One morning, <em>one long wait.</em></h2>
       </div>
       <div>
-        <p class="body" style="margin-top:8px">A single Florida dawn spent waiting on an osprey, and everything that turned up around the wait. Select any photograph to view it full size.</p>
+        <p class="lede" style="margin-top:4px">Wildlife and early light, found in the gaps of an ordinary week.</p>
+        <p class="body">This set is a single Florida dawn spent waiting on an osprey, and everything that turned up around the wait. Select any photograph to view it full size.</p>
       </div>
     </div>
     <div class="rows">
@@ -535,7 +615,8 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <figcaption><span class="ttl">Anhinga, Wings Open</span></figcaption>
 </figure></div>
     </div>
-  </div>
+    <div class="nudge"><p>The same patience, pointed at your family.</p><a href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a></div>
+</div>
 </section>
 
 <section class="block" id="wild-pockets">
@@ -631,7 +712,9 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   </button>
   <figcaption><span class="ttl">Deck Gap</span></figcaption>
 </figure></div>
-</div>
+    </div>
+    <div class="nudge"><p>Ready to be in the frame yourself?</p><a href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a></div>
+  </div>
 </section>
 
 <section class="block" id="gallery">
@@ -686,27 +769,6 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   </div>
 </section>
 
-<section class="block" id="channel">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">The channel</p>
-        <h2>A full-time job, a full house, and a camera <em>on the lunch break.</em></h2>
-      </div>
-      <div>
-        <p class="lede">Every episode is a real shoot: honest assessments of my own work, with the misses shown alongside the keepers.</p>
-        <p class="body">If good photographs can come out of the margins of a normal week, they can come out of yours too. That's the whole idea, and the channel is the evidence, one episode at a time.</p>
-      </div>
-    </div>
-    <ol class="list">
-      <li><div><h3>Wild Pockets</h3><p>Thirty-minute lunch sessions in a single park, three times a week, across a full year.</p></div></li>
-      <li><div><h3>Every setting shown</h3><p>In every episode: shutter, aperture, ISO and lens on each photograph, with the reasoning behind each choice. Disagree? Tell me.</p></div></li>
-      <li><div><h3>Short form</h3><p>Small subjects, early light and Florida skies, made in the pockets between everything else.</p></div></li>
-    </ol>
-    <blockquote class="quote">For anyone who wants better photographs but doesn't have whole weekends to chase them.<cite>Who it's for</cite></blockquote>
-  </div>
-</section>
-
 <section class="block" id="about">
   <div class="wrap split">
     <div>
@@ -716,8 +778,9 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       <img class="mark logo light" src="logo-light.png" width="249" height="256" alt="">
     </div>
     <div>
-      <p class="lede">I photograph wildlife and early light: herons at the water's edge, the first hour of sun, the small things most people walk past. I keep the surroundings in the frame, because the place is half the story.</p>
-      <p class="body">I'm a Florida native. This portfolio is keepers only; the full process, misses included, lives on YouTube. Stills are edited in Luminar and video in DaVinci Resolve.</p>
+      <p class="lede">I'm a Florida native and an Air Force veteran, and I learned to see by photographing wildlife: herons at the water's edge, the first hour of sun, the small things most people walk past.</p>
+      <p class="body">Wildlife taught me to wait for the moment instead of forcing it, and that is how I photograph people. I'm a husband and a dad in a busy house, so I know what it takes to get everyone out the door, and I keep sessions relaxed and unhurried. I keep the surroundings in the frame, too, because the place is half the story.</p>
+      <p class="body">I'm also building a photography channel about making pictures in the margins of a full week. The first episodes arrive in early 2027 at <a class="inline-link" href="https://www.youtube.com/@zacheryseymour" rel="noopener">youtube.com/@zacheryseymour</a>.</p>
       <ul class="gear" aria-label="Gear I own">
         <li><span>Sony a6700</span><span>Main body</span></li>
         <li><span>Sony ZV-E10</span><span>Second body</span></li>
@@ -740,7 +803,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
 <footer>
   <div class="wrap">
     <span class="wm"><span class="z">Zachery</span><span class="s">SEYMOUR</span></span>
-    <small>© 2026 Zachery Seymour Photography. All photographs © Zachery Seymour; not for reuse without permission.<br><a href="https://www.instagram.com/zachseymourphotos/" rel="noopener" style="color:inherit">Instagram @zachseymourphotos</a> &nbsp;·&nbsp; Made in micro pockets of time.</small>
+    <small>© 2026 Zachery Seymour Photography. All photographs © Zachery Seymour; not for reuse without permission.<br><a href="https://www.instagram.com/zachseymourphotos/" rel="noopener" style="color:inherit">Instagram @zachseymourphotos</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@zacheryseymour" rel="noopener" style="color:inherit">YouTube @zacheryseymour</a> &nbsp;·&nbsp; Made in micro pockets of time.</small>
   </div>
 </footer>
 
@@ -759,13 +822,68 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
 (function(){
   var LAUNCH_LEFT=5, LAUNCH_OF=5;
   var strip=document.querySelector("[data-launch-strip]"), band=document.getElementById("launch");
-  if(LAUNCH_LEFT<=0){if(strip)strip.style.display="none";if(band)band.style.display="none";return;}
+  if(LAUNCH_LEFT<=0){if(strip)strip.style.display="none";if(band)band.style.display="none";
+    var lo=document.querySelector("[data-launch-option]");if(lo)lo.parentNode.removeChild(lo);
+    var sp=document.querySelector("[data-see-prices]");if(sp)sp.hidden=false;return;}
   [].forEach.call(document.querySelectorAll("[data-pips]"),function(el){
     el.innerHTML="";
     for(var k=0;k<LAUNCH_OF;k++){var d=document.createElement("span");d.className="pip"+(k<LAUNCH_LEFT?"":" taken");el.appendChild(d);}
   });
   var c=document.querySelector("[data-launch-count]"); if(c)c.textContent=LAUNCH_LEFT+" of "+LAUNCH_OF+" spots left";
   var t=document.querySelector("[data-launch-strip-text]"); if(t)t.textContent="Launch rate: "+LAUNCH_LEFT+" of "+LAUNCH_OF+" family sessions left at $199";
+})();
+</script>
+<script>
+/* Inquiry form: no server. It builds a message and opens the visitor's own email or texting app
+   (or copies it). Email subject starts with "Session inquiry" so a Gmail filter can label it. */
+(function(){
+  var f=document.getElementById("inquire"); if(!f)return;
+  var msg=document.getElementById("f-msg"), TO="Zachseymourphotos@gmail.com", SMS="sms:+13212748672";
+  function v(n){return (f.elements[n].value||"").trim();}
+  function typeText(){var sel=f.elements.type;return sel.value?sel.options[sel.selectedIndex].text:"";}
+  function ok(){
+    var miss=[],first=null;
+    if(!v("name")){miss.push("your name");first=first||"name";}
+    if(!f.elements.type.value){miss.push("what you're booking");first=first||"type";}
+    if(!v("date")){miss.push("a date (or \"flexible\")");first=first||"date";}
+    if(miss.length){msg.textContent="Please add "+miss.join(", ")+".";f.elements[first].focus();return false;}
+    msg.textContent="";return true;
+  }
+  function lines(){
+    var L=["Name: "+v("name"),"Booking: "+typeText(),"Date: "+v("date")];
+    if(v("people"))L.push("People: "+v("people"));
+    if(v("notes"))L.push("Notes: "+v("notes"));
+    return L;
+  }
+  function emailText(){return "Hi Zach,\r\n\r\nI'd like to check your availability.\r\n\r\n"+lines().join("\r\n")+"\r\n\r\n(Sent from the form at zacheryseymour.com)";}
+  function smsText(){
+    var ty=f.elements.type.value==="launch"?"family session at the launch rate":(typeText()==="Something else"?"shoot":typeText().toLowerCase());
+    var t="Hi Zach, this is "+v("name")+". I'd like to check your availability for a "+ty+" on "+v("date");
+    if(v("people"))t+=" ("+v("people")+" people)";
+    t+=".";if(v("notes"))t+=" "+v("notes");return t;
+  }
+  function copy(text){
+    function done(){msg.textContent="Copied. Paste it into an email to "+TO+" or a text to (321) 274-8672.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="absolute";ta.style.left="-9999px";document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){msg.textContent="Copy didn't work here. Please email "+TO+".";}document.body.removeChild(ta);}
+  }
+  f.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-send]"):null; if(!b)return;
+    e.preventDefault(); if(!ok())return;
+    var how=b.getAttribute("data-send");
+    if(how==="email"){
+      var subj="Session inquiry: "+typeText()+", "+v("date");
+      location.href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(emailText());
+      msg.textContent="Your email app should open with this filled in. If nothing opened, use Copy the message below.";
+    }else if(how==="text"){
+      location.href=SMS+"?&body="+encodeURIComponent(smsText());
+      msg.textContent="Your texting app should open with this filled in. On a computer, email works better.";
+    }else{copy(emailText().replace(/\r\n/g,"\n"));}
+  });
+  [].forEach.call(document.querySelectorAll('[data-pick="launch"]'),function(a){
+    a.addEventListener("click",function(){if(f.querySelector("[data-launch-option]"))f.elements.type.value="launch";});
+  });
 })();
 </script>
 <script>
