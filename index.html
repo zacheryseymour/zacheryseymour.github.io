@@ -120,7 +120,9 @@ p{margin:0 0 1.1em}
 .theme{background:none;border:0;color:var(--muted);width:30px;height:30px;cursor:pointer;display:grid;place-items:center;padding:0}
 .theme:hover{color:var(--fg)}
 .theme svg{width:15px;height:15px}
-@media (max-width:860px){.nav a.l{display:none}.nav{gap:18px}}
+.nav a{white-space:nowrap}
+@media (max-width:1120px){.nav{gap:20px}}
+@media (max-width:980px){.nav a.l{display:none}.nav{gap:18px}}
 
 /* Buttons: quiet, rectangular */
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
@@ -203,6 +205,38 @@ section.block{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
 .faq .a p:last-child{margin:0}
 .inline-link{color:var(--fg);text-underline-offset:3px}
 
+/* Prices */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,72px);margin-top:clamp(40px,5vw,64px)}
+@media (max-width:760px){.prices{grid-template-columns:1fr}}
+.pgroup{border-top:1px solid var(--line);padding:26px 0 30px}
+.pgroup .label{margin-bottom:6px}
+.pitem{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}
+.pitem h3{font-size:clamp(24px,2.4vw,30px)}
+.amt{font:500 clamp(22px,2.2vw,27px)/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.amt small{font:500 12px/1 var(--sans);color:var(--muted);letter-spacing:.04em;margin-left:5px}
+.pdet{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:46ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Launch rate: the one loud block on the page */
+.launch{background:var(--fg);color:var(--bg);margin-top:clamp(40px,5vw,64px);padding:clamp(28px,4vw,48px) clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:center}
+@media (max-width:760px){.launch{grid-template-columns:1fr}}
+.launch .label{color:inherit;opacity:.75;margin-bottom:16px}
+.launch h3{font:400 clamp(32px,3.6vw,48px)/1.08 var(--serif);margin:0}
+.launch .lprice{display:flex;align-items:baseline;gap:14px;margin:14px 0 0;font:500 clamp(40px,4.4vw,58px)/1 var(--sans);letter-spacing:-.02em;opacity:1;max-width:none}
+.launch .lprice s{font-size:.42em;font-weight:400;opacity:.55;text-decoration-thickness:1px}
+.launch p{margin:14px 0 0;opacity:.8;font-size:15.5px;max-width:44ch}
+.spots{display:flex;flex-direction:column;gap:16px}
+.pips{display:flex;gap:12px;align-items:center}
+.pip{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
+.pip.taken{background:transparent;border:1px solid currentColor;opacity:.45}
+.spots .count{font:600 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.launch .btn{align-self:flex-start;background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.launch .btn:hover{background:transparent;color:var(--bg)}
+.launch-strip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:13px 16px;border:1px solid var(--fg);text-decoration:none;font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);transition:background .2s,color .2s}
+.launch-strip:hover{background:var(--fg);color:var(--bg)}
+.launch-strip .pips{gap:6px}
+.launch-strip .pip{width:8px;height:8px}
+
 footer{border-top:1px solid var(--line);padding:40px 0 48px}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 footer .wm .z{font-size:26px} footer .wm .s{font-size:10px}
@@ -234,6 +268,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       <span class="wm"><span class="z">Zachery</span><span class="s">SEYMOUR</span></span>
     </a>
     <nav class="nav" aria-label="Sections">
+      <a class="l" href="#pricing">Prices</a>
       <a class="l" href="#people">People</a>
       <a class="l" href="#latest">Latest</a>
       <a class="l" href="#wild-pockets">Wild Pockets</a>
@@ -254,11 +289,12 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <div class="text">
       <p class="label">Zachery Seymour Photography</p>
       <h1 class="display">Wildlife and early light, found in the <em>gaps of an ordinary week.</em></h1>
-      <p class="lede">A photography channel made in micro pockets of time: lunch breaks, first light, and the thirty minutes a full life actually gives you.</p>
+      <p class="lede">I photograph people the way I photograph wildlife: patiently, waiting for the real moment. Now booking portraits, headshots, small events and team picture days.</p>
       <div class="cta">
         <a class="btn solid" href="mailto:Zachseymourphotos@gmail.com?subject=Booking%20inquiry"><span class="dot" aria-hidden="true"></span>Book a session</a>
         <a class="btn line" href="https://www.youtube.com/@zacheryseymour" rel="noopener">Watch on YouTube</a>
       </div>
+      <a class="launch-strip" href="#pricing" data-launch-strip><span class="pips" data-pips aria-hidden="true"></span><span data-launch-strip-text>Launch rate: 5 of 5 family sessions left at $199</span></a>
       <p class="handle">youtube.com/@zacheryseymour &nbsp;·&nbsp; first episodes in production</p>
     </div>
     <figure class="frame" style="--ar:calc(1390/1800)" data-info='{"t":"Heron and Bluegill","s":"1/250 · f/6.7 · ISO 100 · 300mm","l":"Tamron 70-300mm"}'>
@@ -267,6 +303,57 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       </button>
       <figcaption><span class="ttl">Heron and Bluegill</span><span class="ro">1/250 · f/6.7 · ISO 100 · 300mm · Tamron 70-300mm</span></figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="label">Prices</p>
+        <h2>Clear prices, <em>no surprises.</em></h2>
+      </div>
+      <div>
+        <p class="body" style="margin-top:8px">An agreement and a retainer reserve your date: 30% for sessions, 50% for events. Every gallery comes with a personal print release, and travel within 30 miles is included.</p>
+      </div>
+    </div>
+    <div class="launch" id="launch">
+      <div>
+        <p class="label">Launch rate</p>
+        <h3>First 5 family sessions</h3>
+        <p class="lprice">$199 <s><span class="sr">regularly </span>$250</s></p>
+        <p>Same hour, same 25+ edited images, same private gallery as the full-price session. When the five are booked, the launch rate ends.</p>
+      </div>
+      <div class="spots">
+        <div class="pips" data-pips aria-hidden="true"></div>
+        <div class="count" data-launch-count>5 of 5 spots left</div>
+        <a class="btn" href="mailto:Zachseymourphotos@gmail.com?subject=Launch%20rate%20family%20session">Claim a spot</a>
+      </div>
+    </div>
+    <div class="prices">
+      <div class="pgroup">
+        <p class="label">Portraits</p>
+        <div class="pitem"><h3>Family or couples</h3><span class="amt">$250</span></div>
+        <p class="pdet">1 hour, 1 location, 25+ edited images. Sneak peek within 72 hours, full gallery within 14 days.</p>
+        <div class="pitem"><h3>Senior session</h3><span class="amt">$275</span></div>
+        <p class="pdet">1 hour, 2 outfits, 30+ edited images. Same delivery as other portraits.</p>
+      </div>
+      <div class="pgroup">
+        <p class="label">Headshots</p>
+        <div class="pitem"><h3>Individual</h3><span class="amt">$150</span></div>
+        <p class="pdet">30 minutes, indoors or out, 2 retouched finals within 14 days.</p>
+      </div>
+      <div class="pgroup">
+        <p class="label">Events</p>
+        <div class="pitem"><h3>Small events</h3><span class="amt">$150<small>/ hour</small></span></div>
+        <p class="pdet">Birthdays, showers, church, nonprofit and evening business events. 2-hour minimum, full gallery within 7 days.</p>
+      </div>
+      <div class="pgroup">
+        <p class="label">Youth team picture days</p>
+        <div class="pitem"><h3>Per athlete</h3><span class="amt">$35</span></div>
+        <p class="pdet">3 poses plus the team photo, delivered within 10 days. Parents prepay through one link, the coach portrait is free, and it costs the team nothing.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -304,7 +391,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       </details>
       <details>
         <summary>How do I book?</summary>
-        <div class="a"><p>Email or text me with the date, the kind of shoot and how many people. I'll reply with availability and my price guide. A short agreement and a retainer reserve your date; the balance is due before your gallery is delivered.</p></div>
+        <div class="a"><p>Email or text me with the date, the kind of shoot and how many people, and I'll reply with availability. A short agreement and a retainer (30% for sessions, 50% for events) reserve your date; the balance is due before your gallery is delivered.</p></div>
       </details>
       <details>
         <summary>How do I pay?</summary>
@@ -651,6 +738,21 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   </div>
 </div>
 
+<script>
+/* Launch rate counter. When a launch-rate family session books, lower LAUNCH_LEFT by one
+   (and match the "5 of 5" fallback text in the hero strip and the Launch rate block). At 0 both hide. */
+(function(){
+  var LAUNCH_LEFT=5, LAUNCH_OF=5;
+  var strip=document.querySelector("[data-launch-strip]"), band=document.getElementById("launch");
+  if(LAUNCH_LEFT<=0){if(strip)strip.style.display="none";if(band)band.style.display="none";return;}
+  [].forEach.call(document.querySelectorAll("[data-pips]"),function(el){
+    el.innerHTML="";
+    for(var k=0;k<LAUNCH_OF;k++){var d=document.createElement("span");d.className="pip"+(k<LAUNCH_LEFT?"":" taken");el.appendChild(d);}
+  });
+  var c=document.querySelector("[data-launch-count]"); if(c)c.textContent=LAUNCH_LEFT+" of "+LAUNCH_OF+" spots left";
+  var t=document.querySelector("[data-launch-strip-text]"); if(t)t.textContent="Launch rate: "+LAUNCH_LEFT+" of "+LAUNCH_OF+" family sessions left at $199";
+})();
+</script>
 <script>
 (function(){
   var root=document.documentElement, btn=document.getElementById("themeBtn");
