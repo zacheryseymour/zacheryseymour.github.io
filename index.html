@@ -61,6 +61,8 @@
         "itemListElement": [
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Family or couples session", "description": "1 hour, 1 location, 25+ edited images"}, "price": "250", "priceCurrency": "USD"},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Senior session", "description": "1 hour, 2 outfits, 30+ edited images"}, "price": "275", "priceCurrency": "USD"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Proposal session", "description": "Hidden proposal coverage plus a 15-minute portrait session, 15+ edited images"}, "price": "150", "priceCurrency": "USD"},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Valentine's mini session", "description": "20 minutes, 10 edited images, Saturday Feb 6, 2027"}, "price": "125", "priceCurrency": "USD"},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Individual headshot", "description": "30 minutes, 2 retouched finals"}, "price": "150", "priceCurrency": "USD"},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Small event coverage", "description": "2-hour minimum"}, "priceSpecification": {"@type": "UnitPriceSpecification", "price": "150", "priceCurrency": "USD", "unitCode": "HUR"}},
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Youth team picture day", "description": "Per athlete: 3 poses plus the team photo"}, "price": "35", "priceCurrency": "USD"}
@@ -251,6 +253,16 @@ section.block{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
 .launch-strip .pip{width:8px;height:8px}
 .launch .lthen{font-size:15.5px;opacity:.85;margin-top:10px}
 .launch .lnote{font-size:13.5px;opacity:.75;margin:0;max-width:30ch;line-height:1.5}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+@media (max-width:760px){.offers{grid-template-columns:1fr}}
+.offer{border:1px solid var(--fg);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.offer .label{margin:0}
+.offer h3{font:400 clamp(28px,3vw,40px)/1.1 var(--serif)}
+.offer .oprice{font:500 clamp(30px,3.2vw,42px)/1 var(--sans);letter-spacing:-.02em;margin:0;color:var(--fg)}
+.offer .oprice small{font-size:.38em;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:10px}
+.offer p{margin:0;color:var(--muted);font-size:15.5px;max-width:46ch}
+.offer .count{font:600 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--fg)}
+.offer .btn{align-self:flex-start;margin-top:auto}
 .nw{white-space:nowrap}
 .micro{font:400 13px/1.5 var(--sans);color:var(--muted);margin:18px 0 0;letter-spacing:.01em}
 .seeprices[hidden]{display:none}
@@ -450,6 +462,8 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
         <p class="pdet">1 hour, 1 location, 25+ edited images. Sneak peek within 72 hours, full gallery within 14 days.</p>
         <div class="pitem"><h3>Senior session</h3><span class="amt">$275</span></div>
         <p class="pdet">1 hour, 2 outfits, 30+ edited images. Same delivery as other portraits.</p>
+        <div class="pitem"><h3>Proposal</h3><span class="amt">$150</span></div>
+        <p class="pdet">I stay out of sight for the question, then a 15-minute portrait session for the two of you. 15+ edited images within 7 days.</p>
       </div>
       <div class="pgroup">
         <p class="label">Headshots</p>
@@ -465,6 +479,24 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
         <p class="label">Youth team picture days</p>
         <div class="pitem"><h3>Per athlete</h3><span class="amt">$35</span></div>
         <p class="pdet">3 poses plus the team photo, delivered within 10 days. Parents prepay through one link, the coach portrait is free, and it costs the team nothing.</p>
+      </div>
+    </div>
+    <div class="offers">
+      <div class="offer" id="minis" data-mini>
+        <p class="label">Valentine's minis</p>
+        <h3>Saturday, February 6</h3>
+        <p class="oprice">$125<small>per family</small></p>
+        <p>20 minutes in late-afternoon and golden-hour light, up to 6 people from one household, and 10 edited images in your gallery by February 13. Paid in full to book. Rain date Sunday, February 7.</p>
+        <div class="pips" data-mini-pips aria-hidden="true"></div>
+        <p class="count" data-mini-count>6 of 6 slots left</p>
+        <a class="btn solid" href="#contact" data-pick="mini"><span class="dot" aria-hidden="true"></span>Book a slot</a>
+      </div>
+      <div class="offer" id="gift">
+        <p class="label">Gift certificates</p>
+        <h3>Give a session</h3>
+        <p class="oprice">$125 to $250</p>
+        <p>A mini session ($125), a headshot ($150) or a family session ($250), with a printable certificate you can wrap. It never expires, it can go toward any session, and they pick the date.</p>
+        <a class="btn solid" href="#contact" data-pick="gift"><span class="dot" aria-hidden="true"></span>Order a gift</a>
       </div>
     </div>
   </div>
@@ -492,7 +524,10 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
             <option value="">Choose one</option>
             <option value="launch" data-launch-option>Family session, launch rate ($199)</option>
             <option>Family or couples session</option>
+            <option value="mini" data-mini-option>Valentine's mini session, Feb 6 ($125)</option>
+            <option value="gift">Gift certificate</option>
             <option>Senior session</option>
+            <option>Proposal</option>
             <option>Headshot</option>
             <option>Small event</option>
             <option>Youth team picture day</option>
@@ -530,7 +565,19 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <div class="faq">
       <details>
         <summary>What do you photograph?</summary>
-        <div class="a"><p>Portraits (individuals, couples, families and seniors), headshots, small events like birthdays, showers, church, nonprofit and evening business events, and youth team picture days.</p></div>
+        <div class="a"><p>Portraits (individuals, couples, families and seniors), proposals, seasonal mini sessions, headshots, small events like birthdays, showers, church, nonprofit and evening business events, and youth team picture days.</p></div>
+      </details>
+      <details>
+        <summary>Can you photograph a proposal?</summary>
+        <div class="a"><p>Yes. We plan the spot and the timing together ahead of time, I stay out of sight until the question, and then the two of you get a short portrait session right there. I keep everything quiet until the big moment.</p></div>
+      </details>
+      <details>
+        <summary>How do gift certificates work?</summary>
+        <div class="a"><p>Choose a mini session, a headshot or a family session in the <a class="inline-link" href="#contact">booking form</a>. I send a secure invoice, and once it's paid you get a printable certificate with a code. It never expires, it can go toward any session at its full value, and the person you give it to picks the date.</p></div>
+      </details>
+      <details>
+        <summary>How do mini sessions work?</summary>
+        <div class="a"><p>Mini sessions are 20 minutes, back to back, at one location on a set day, with 10 edited images. They're paid in full to book and aren't refundable, but you can move to another open slot that day or pass yours to another family up to 24 hours before. If the weather turns, every session moves to the rain date at the same time.</p></div>
       </details>
       <details>
         <summary>How do I book?</summary>
@@ -853,6 +900,22 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
 })();
 </script>
 <script>
+/* Valentine's mini day counter. When a mini slot is paid, lower MINI_LEFT by one (and match the
+   "6 of 6" fallback text in the Valentine's minis block). At 0 it reads "Sold out"; after MINI_END
+   the block and the form option hide themselves. */
+(function(){
+  var MINI_LEFT=6, MINI_OF=6, MINI_END=new Date("2027-02-08T00:00:00-05:00");
+  var box=document.querySelector("[data-mini]"), opt=document.querySelector("[data-mini-option]");
+  if(!box)return;
+  if(new Date()>=MINI_END){box.style.display="none";if(opt)opt.parentNode.removeChild(opt);return;}
+  var p=box.querySelector("[data-mini-pips]");
+  if(p){p.innerHTML="";for(var k=0;k<MINI_OF;k++){var d=document.createElement("span");d.className="pip"+(k<MINI_LEFT?"":" taken");p.appendChild(d);}}
+  var c=box.querySelector("[data-mini-count]");
+  if(MINI_LEFT<=0){if(c)c.textContent="Sold out";var b=box.querySelector("[data-pick]");if(b)b.style.display="none";if(opt)opt.parentNode.removeChild(opt);}
+  else if(c)c.textContent=MINI_LEFT+" of "+MINI_OF+" slots left";
+})();
+</script>
+<script>
 /* Inquiry form: no server. It builds a message and opens the visitor's own email or texting app
    (or copies it). Email subject starts with "Session inquiry" so a Gmail filter can label it. */
 (function(){
@@ -864,18 +927,20 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     var miss=[],first=null;
     if(!v("name")){miss.push("your name");first=first||"name";}
     if(!f.elements.type.value){miss.push("what you're booking");first=first||"type";}
-    if(!v("date")){miss.push("a date (or \"flexible\")");first=first||"date";}
+    if(!v("date")&&f.elements.type.value!=="gift"){miss.push("a date (or \"flexible\")");first=first||"date";}
     if(miss.length){msg.textContent="Please add "+miss.join(", ")+".";f.elements[first].focus();return false;}
     msg.textContent="";return true;
   }
   function lines(){
-    var L=["Name: "+v("name"),"Booking: "+typeText(),"Date: "+v("date")];
+    var L=["Name: "+v("name"),"Booking: "+typeText()];
+    if(v("date"))L.push("Date: "+v("date"));
     if(v("people"))L.push("People: "+v("people"));
     if(v("notes"))L.push("Notes: "+v("notes"));
     return L;
   }
   function emailText(){return "Hi Zach,\r\n\r\nI'd like to check your availability.\r\n\r\n"+lines().join("\r\n")+"\r\n\r\n(Sent from the form at zacheryseymour.com)";}
   function smsText(){
+    if(f.elements.type.value==="gift"){var g="Hi Zach, this is "+v("name")+". I'd like to buy a gift certificate.";if(v("notes"))g+=" "+v("notes");return g;}
     var ty=f.elements.type.value==="launch"?"family session at the launch rate":(typeText()==="Something else"?"shoot":typeText().toLowerCase());
     var t="Hi Zach, this is "+v("name")+". I'd like to check your availability for a "+ty+" on "+v("date");
     if(v("people"))t+=" ("+v("people")+" people)";
@@ -892,7 +957,7 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     e.preventDefault(); if(!ok())return;
     var how=b.getAttribute("data-send");
     if(how==="email"){
-      var subj="Session inquiry: "+typeText()+", "+v("date");
+      var subj="Session inquiry: "+typeText()+(v("date")?", "+v("date"):"");
       location.href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(emailText());
       msg.textContent="Your email app should open with this filled in. If nothing opened, use Copy the message below.";
     }else if(how==="text"){
@@ -902,6 +967,12 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   });
   [].forEach.call(document.querySelectorAll('[data-pick="launch"]'),function(a){
     a.addEventListener("click",function(){if(f.querySelector("[data-launch-option]"))f.elements.type.value="launch";});
+  });
+  [].forEach.call(document.querySelectorAll('[data-pick="mini"],[data-pick="gift"]'),function(a){
+    a.addEventListener("click",function(){var p=a.getAttribute("data-pick");
+      if(f.querySelector('option[value="'+p+'"]'))f.elements.type.value=p;
+      if(p==="mini"&&!v("date"))f.elements.date.value="Saturday, Feb 6";
+      if(p==="gift"&&!v("notes"))f.elements.notes.value="Gift certificate for: mini session, headshot or family session? Who it's for:";});
   });
 })();
 </script>
