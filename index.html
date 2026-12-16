@@ -78,7 +78,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;500&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 :root{
   --red:#E5484D;
@@ -329,6 +329,175 @@ footer small{font:400 11px/1.6 var(--mono);color:var(--faint)}
 .lb button:hover{border-color:#F1F2EE}
 .lb .x{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);font:400 14px/1 var(--sans)}
 </style>
+<style id="v3">
+/* ===== v3: brush and viewfinder (Dec 16, 2026) =====
+   Built from Zach's own brand: Kaushan brush script, wide Archivo capitals
+   (the SEYMOUR wordmark), the REC dot, viewfinder brackets, flat cel-shaded
+   color blocks (teal), hibiscus red only for the booking action. */
+:root{
+  --red:#E5484D; --teal:#00A7C2; --ink:#0F1416; --paper:#F3F5F2;
+  --bg:#F3F5F2; --fg:#0F1416; --muted:#4A5257; --faint:#6F787C; --line:#D3D9D5; --mat:#FFFFFF;
+  --serif:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C 50 7 130 4 297 8 L 296 12 C 200 11 110 14 40 19 C 25 20 10 21 4 20 Z' fill='%2300A7C2'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#0F1416;--fg:#F3F5F2;--muted:#A9B2B5;--faint:#7D878B;--line:#263034;--mat:#182023;color-scheme:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0F1416;--fg:#F3F5F2;--muted:#A9B2B5;--faint:#7D878B;--line:#263034;--mat:#182023;color-scheme:dark;--logo-ink:none;--logo-light:block}
+}
+:root[data-theme="light"]{--bg:#F3F5F2;--fg:#0F1416;--muted:#4A5257;--faint:#6F787C;--line:#D3D9D5;--mat:#FFFFFF;--logo-ink:block;--logo-light:none;color-scheme:light}
+:root[data-theme="dark"]{--logo-ink:none;--logo-light:block}
+body{font:400 16.5px/1.65 var(--sans)}
+
+/* Labels: a REC dot, not a dash */
+.label{font:500 11px/1.4 var(--mono);letter-spacing:.18em;color:var(--muted);gap:10px}
+.label::before{width:8px;height:8px;border-radius:50%;background:var(--red);opacity:1}
+
+/* Headlines: wide capitals with a brush-script turn */
+.display,h2{font-family:var(--sans);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.005em}
+.display{font-size:clamp(40px,4vw,62px);line-height:.95}
+h2{font-size:clamp(32px,4.4vw,62px);line-height:.96}
+.display em,h2 em{display:block;width:fit-content;font:400 clamp(30px,3.9vw,58px)/1.15 var(--script);text-transform:none;letter-spacing:0;color:var(--red);transform:rotate(-2.5deg);transform-origin:left;margin:.12em 0 0 .08em;padding:0 .1em .2em 0;background:var(--brush) no-repeat 0 100%/100% .3em}
+.display em{font-size:clamp(34px,3.6vw,56px)}
+h3{font:800 22px/1.15 var(--sans);font-stretch:112%;text-transform:uppercase;letter-spacing:.01em}
+.lede{font:400 clamp(19px,1.6vw,22px)/1.55 var(--sans);max-width:46ch}
+.body{color:var(--muted)}
+.inline-link{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Header */
+.top{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:2px solid var(--fg)}
+.wm .z{font-size:21px;line-height:1}
+.wm .s{margin-top:5px}
+.wm .s{font-size:9.5px;font-weight:800}
+.brand .logo{width:34px}
+.nav a{font:700 11px/1 var(--sans);letter-spacing:.16em;color:var(--fg);opacity:.72}
+.nav a:hover{opacity:1}
+.nav a.hot{opacity:1;gap:8px}
+.nav a.hot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.nav a.sub{opacity:1}
+
+/* Buttons: flat, bold, a hard offset shadow (cel-shaded) */
+.btn{font:800 12px/1 var(--sans);letter-spacing:.14em;padding:16px 22px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);box-shadow:4px 4px 0 var(--fg);transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--fg)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--fg)}
+.btn.solid,.btn.solid:hover{background:var(--red);color:#0F1416;border-color:#0F1416}
+.btn.solid .dot{background:#0F1416}
+.btn.line:hover{background:var(--bg);color:var(--fg)}
+@media (prefers-reduced-motion: reduce){.btn:hover,.btn:active{transform:none}}
+
+/* Hero: half and half, ink panel beside the photograph at its full frame */
+.hero{background:#0F1416;color:#F3F5F2;padding:0;--fg:#F3F5F2;--muted:#A9B2B5;--bg:#0F1416}
+.hero .wrap{width:100%;max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;align-items:center}
+.hero .text{padding:clamp(48px,6vw,96px) clamp(24px,4.5vw,72px) clamp(48px,6vw,96px) max(24px,calc((100vw - 1200px)/2))}
+.hero .label{color:#A9B2B5}
+.hero .display em{color:var(--red)}
+.hero .lede{color:#E2E7E5;margin-top:26px}
+.hero .micro{color:#A9B2B5}
+.hero figure{max-width:none;justify-self:stretch;position:relative;padding:clamp(14px,2vw,28px) clamp(14px,2vw,28px) clamp(14px,2vw,28px) 0}
+.hero figure .frame-open{position:relative}
+.hero figure .frame-open::before,.hero figure .frame-open::after{content:"";position:absolute;width:34px;height:34px;border:2px solid #F3F5F2;z-index:1;pointer-events:none}
+.hero figure .frame-open::before{top:14px;left:14px;border-right:0;border-bottom:0}
+.hero figure .frame-open::after{bottom:14px;right:14px;border-left:0;border-top:0}
+.hero figure figcaption{padding-top:10px}
+.hero .ttl{color:#A9B2B5}
+.hero .launch-strip{border-color:rgba(243,245,242,.55);color:#F3F5F2}
+.hero .launch-strip:hover{background:#F3F5F2;color:#0F1416}
+.hero .mini-strip{border-color:var(--red)}
+.hero .btn.solid{box-shadow:4px 4px 0 #F3F5F2}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero figure{order:-1;padding:0}
+  .hero figure figcaption{padding:8px 18px 0}
+  .hero .text{padding:34px 18px 52px}
+  .hero figure .frame-open::before{top:10px;left:10px;width:24px;height:24px}
+  .hero figure .frame-open::after{bottom:10px;right:10px;width:24px;height:24px}
+}
+
+/* Photographs: matted like prints; titles as a readout */
+.frame-open{background:var(--mat);padding:clamp(6px,.7vw,10px);box-shadow:0 18px 34px -24px rgba(15,20,22,.55)}
+.hero .frame-open{background:none;padding:0;box-shadow:none}
+.frame .ttl{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frame .ttl::before{content:"\2014\00a0"}
+
+/* Sections */
+section.block{border-top:0}
+section.block + section.block{border-top:2px solid var(--fg)}
+.hero + section.block{border-top:0}
+#seasonal,#contact{border-top:0!important}
+#seasonal + section.block,#contact + section.block{border-top:0}
+
+/* People: a little offset, less like a template grid */
+#people .row:nth-child(2){margin-left:clamp(0px,6vw,90px)}
+@media (max-width:640px){#people .row:nth-child(2){margin-left:0}}
+
+/* Seasonal: a flat teal band, Wind Waker sky */
+#seasonal{background:var(--teal);color:#0F1416;--fg:#0F1416;--muted:#0F1416;--bg:var(--teal)}
+#seasonal .label{color:#0F1416}
+#seasonal h2 em{color:#0F1416;--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C 50 7 130 4 297 8 L 296 12 C 200 11 110 14 40 19 C 25 20 10 21 4 20 Z' fill='%23E5484D'/%3E%3C/svg%3E")}
+#seasonal .body{color:#0F1416;opacity:.85}
+.offer{background:#F3F5F2;color:#0F1416;--fg:#0F1416;--muted:#3E474B;--bg:#F3F5F2;border:2px solid #0F1416;box-shadow:8px 8px 0 #0F1416}
+.offer h3{font:900 clamp(24px,2.6vw,34px)/1.05 var(--sans);font-stretch:118%;text-transform:uppercase}
+.offer .oprice{font-weight:900}
+.offer .label{color:#3E474B}
+#minis{border-top:2px solid #0F1416}
+#minis .label{color:#B3262C}
+#minis .label::before{animation:rec 1.6s steps(1) infinite}
+@keyframes rec{50%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){#minis .label::before{animation:none}}
+
+/* Prices */
+.pgroup{border-top:2px solid var(--fg)}
+.pitem h3{font:800 clamp(19px,1.9vw,23px)/1.15 var(--sans);font-stretch:112%}
+.amt{font:900 clamp(22px,2.2vw,28px)/1 var(--sans)}
+.launch{background:#0F1416;color:#F3F5F2;border:2px solid var(--fg);box-shadow:8px 8px 0 var(--red)}
+.launch .label{color:#A9B2B5;opacity:1}
+.launch h3{font:400 clamp(34px,3.6vw,50px)/1.05 var(--script);text-transform:none;color:var(--red);transform:rotate(-2deg);transform-origin:left}
+.launch .lprice{font:900 clamp(44px,4.8vw,64px)/1 var(--sans);font-stretch:118%}
+.launch .btn,.launch .btn:hover{background:var(--red);color:#0F1416;border-color:#F3F5F2;box-shadow:4px 4px 0 #F3F5F2}
+
+/* Booking: an ink band */
+#contact{background:#0F1416;color:#F3F5F2;--fg:#F3F5F2;--muted:#A9B2B5;--faint:#7D878B;--line:#2B3539;--bg:#0F1416}
+#contact .label{color:#A9B2B5}
+#contact .btn.solid{box-shadow:4px 4px 0 #F3F5F2}
+.steps li::before{content:counter(s,decimal-leading-zero);font:900 26px/1 var(--sans);font-stretch:125%;color:var(--red)}
+.steps h3{font-size:18px}
+.field label{font:500 11px/1.4 var(--mono);letter-spacing:.14em}
+.field input,.field select,.field textarea{border-bottom:2px solid var(--muted)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--teal)}
+.field select option{color:#0F1416;background:#F3F5F2}
+
+/* Quiet nudges become a brush note */
+.nudge{border-top:2px solid var(--fg)}
+.nudge p{font:400 clamp(24px,2.4vw,32px)/1.25 var(--script)}
+.nudge a{font:800 12px/1.5 var(--sans);letter-spacing:.16em}
+
+/* FAQ */
+.faq{border-bottom:2px solid var(--fg)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-child{border-top:2px solid var(--fg)}
+.faq summary{font:700 19px/1.3 var(--sans)}
+.faq summary::after{font:800 24px/1 var(--sans);color:var(--red)}
+
+/* Wild Pockets: the series title in brush */
+.series-title{font:400 clamp(64px,8.5vw,124px)/.95 var(--script)!important;text-transform:none!important;color:var(--fg);transform:rotate(-3deg);transform-origin:left}
+.series-sub,.facts{font:500 11px/1.4 var(--mono);letter-spacing:.16em}
+
+/* About */
+#about .mark{width:min(220px,50%);margin-top:34px}
+.gear{font:400 13px/1.4 var(--mono)}
+
+/* Form buttons follow the same system */
+.form button.btn{background:var(--bg);color:var(--fg)}
+.form button.btn.solid,.form button.btn.solid:hover{background:var(--red);color:#0F1416;border-color:#0F1416}
+.form button.btn.line:hover{background:var(--bg);color:var(--fg)}
+
+/* Footer */
+footer{border-top:2px solid var(--fg)}
+footer .wm .z{font-size:34px}
+footer .wm .s{font-size:12px}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F3F5F2;--fg:#0F1416;--muted:#4A5257;--faint:#6F787C;--line:#D3D9D5;--mat:#FFFFFF}}
+</style>
 <script>
 try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
 </script>
@@ -373,11 +542,11 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
       <a class="launch-strip mini-strip" href="#minis" data-mini-strip><span class="pips" data-mini-strip-pips aria-hidden="true"></span><span data-mini-strip-text>Valentine's minis, Feb 6: 6 of 6 slots left</span></a>
       <a class="seeprices" href="#pricing" data-see-prices hidden>See prices</a>
     </div>
-    <figure class="frame" style="--ar:calc(1390/1800)" data-info='{"t": "Heron and Bluegill"}'>
-      <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
-        <img src="heron-bluegill.jpg" srcset="heron-bluegill-1000.jpg 1000w, heron-bluegill-1200.jpg 1200w, heron-bluegill.jpg 1390w" sizes="(max-width:860px) calc(100vw - 48px), 500px" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" fetchpriority="high">
+    <figure class="frame" style="--ar:calc(1800/1013)" data-info='{"t": "Angler at Sunrise"}'>
+      <button class="frame-open" type="button" aria-label="View Angler at Sunrise larger">
+        <img src="angler-sunrise.jpg" srcset="angler-sunrise-1000.jpg 1000w, angler-sunrise-1200.jpg 1200w, angler-sunrise.jpg 1800w" sizes="(max-width:860px) 100vw, 58vw" width="1800" height="1013" alt="A fishing boat in silhouette crosses a golden lake at sunrise, framed by dark tree trunks and hanging leaves" fetchpriority="high">
       </button>
-      <figcaption><span class="ttl">Heron and Bluegill</span></figcaption>
+      <figcaption><span class="ttl">Angler at Sunrise</span></figcaption>
     </figure>
   </div>
 </section>
@@ -678,11 +847,11 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   </button>
   <figcaption><span class="ttl">First Color of Fall</span></figcaption>
 </figure></div>
-<div class="row"><figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Angler at Sunrise&quot;}">
-  <button class="frame-open" type="button" aria-label="View Angler at Sunrise larger">
-    <img src="angler-sunrise.jpg" srcset="angler-sunrise-1000.jpg 1000w, angler-sunrise-1200.jpg 1200w, angler-sunrise.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 43vw, 519px" width="1800" height="1013" alt="A small fishing boat crossing a golden lake at sunrise, the angler in silhouette, framed by dark tree trunks and hanging moss" loading="lazy" decoding="async">
+<div class="row"><figure class="frame " style="--ar:0.7722" data-info="{&quot;t&quot;: &quot;Heron and Bluegill&quot;}">
+  <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
+    <img src="heron-bluegill.jpg" srcset="heron-bluegill-1000.jpg 1000w, heron-bluegill-1200.jpg 1200w, heron-bluegill.jpg 1390w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 25vw, 300px" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" loading="lazy" decoding="async">
   </button>
-  <figcaption><span class="ttl">Angler at Sunrise</span></figcaption>
+  <figcaption><span class="ttl">Heron and Bluegill</span></figcaption>
 </figure>
 <figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Limpkin&quot;}">
   <button class="frame-open" type="button" aria-label="View Limpkin larger">
