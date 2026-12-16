@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildlife Work and Wild Pockets | Zachery Seymour</title>
+<meta name="description" content="Wildlife photographs by Zachery Seymour: a dawn spent waiting on an osprey, the Wild Pockets series from one park over a year of lunches, and frames from the field.">
+<link rel="canonical" href="https://zacheryseymour.com/wildlife.html">
+<link rel="icon" type="image/png" href="favicon-photo.png">
+<link rel="apple-touch-icon" href="favicon-photo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zacheryseymour.com/wildlife.html">
+<meta property="og:title" content="The wildlife work | Zachery Seymour">
+<meta property="og:description" content="A dawn spent waiting on an osprey, the Wild Pockets series, and frames from the field.">
+<meta property="og:image" content="https://zacheryseymour.com/og-photo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+/* Photo book (Dec 16, 2026): paper, quiet type, one photograph at a time.
+   Cormorant Garamond for reading, Archivo small caps for labels, Kaushan only in the wordmark,
+   one red dot as the only color. */
+:root{
+  --paper:#FAF9F5; --ink:#1A1C1D; --muted:#5E6364; --faint:#8C9091; --rule:#DCDAD2; --red:#D8434A;
+  --bg:var(--paper); --fg:var(--ink);
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Archivo",system-ui,sans-serif;
+  --script:"Kaushan Script",cursive;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{--paper:#121415;--ink:#E9E7E1;--muted:#A3A7A6;--faint:#7A7F7F;--rule:#2A2E2F;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#121415;--ink:#E9E7E1;--muted:#A3A7A6;--faint:#7A7F7F;--rule:#2A2E2F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 19px/1.65 var(--serif);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1em}
+.sc{font:500 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.sc.red{color:var(--red)}
+a.sc:hover{color:var(--ink)}
+
+/* Running header */
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px clamp(18px,4vw,48px);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.top .brand .z{font:400 20px/1 var(--script)}
+.top .brand .s{font:700 7.5px/1 var(--sans);letter-spacing:.42em;margin-top:6px;padding-left:.42em}
+.topr{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.top .sc{padding:12px 0}
+.theme{background:none;border:0;color:var(--muted);width:32px;height:32px;padding:0;cursor:pointer;display:grid;place-items:center}
+.theme svg{width:14px;height:14px}
+@media (max-width:520px){.top .sc{font-size:10px;letter-spacing:.18em}}
+
+/* Title page */
+.title{text-align:center;padding:clamp(72px,12vw,150px) 22px clamp(56px,8vw,96px)}
+.wm-big{margin:0;font-weight:400;line-height:1}
+.wm-big .z{display:block;font:400 clamp(64px,9vw,112px)/1 var(--script)}
+.wm-big .s{display:block;font:700 clamp(11px,1.1vw,14px)/1 var(--sans);letter-spacing:.5em;padding-left:.5em;margin-top:8px}
+.title .lede{font:italic 500 clamp(24px,2.6vw,32px)/1.35 var(--serif);max-width:22ch;margin:clamp(30px,4vw,44px) auto 0}
+.seal{display:block;width:9px;height:9px;border-radius:50%;background:var(--red);margin:30px auto 0}
+.title .meta{font:500 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:24px}
+.notes{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 0}
+.notes a{display:inline-flex;align-items:center;gap:10px;font:italic 500 18px/1.4 var(--serif);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.notes a:hover{border-color:var(--ink)}
+.seeprices[hidden]{display:none}
+.pips{display:inline-flex;gap:5px;align-items:center}
+.pip{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+.pip.taken{background:transparent;border:1px solid currentColor;opacity:.45}
+
+/* Plates */
+.plate-wrap{max-width:1240px;margin:0 auto}
+.frame{margin:0;min-width:0;display:flex;flex-direction:column;counter-increment:plate}
+main{counter-reset:plate}
+.frame-open{all:unset;cursor:zoom-in;display:block}
+.frame-open:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.frame img{width:100%;height:auto;aspect-ratio:var(--ar)}
+.frame figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px 0}
+.frame .ttl{font:italic 500 18px/1.3 var(--serif)}
+.frame figcaption::after{content:"Plate " counter(plate);font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.plate-full figcaption{padding-left:clamp(18px,3vw,24px);padding-right:clamp(18px,3vw,24px)}
+@media (min-width:1241px){.plate-full figcaption{padding-left:2px;padding-right:2px}}
+.rows{display:flex;flex-direction:column;gap:clamp(48px,6vw,88px);max-width:1180px;margin:clamp(40px,5vw,64px) auto 0;padding:0 clamp(18px,4vw,40px)}
+.row{display:flex;gap:clamp(16px,2vw,28px);align-items:flex-start}
+.row .frame{flex:var(--ar) 1 0}
+@media (max-width:640px){.row{flex-direction:column;gap:clamp(48px,6vw,88px)}.row .frame{flex:none;width:100%}}
+
+/* Chapters */
+.chapter{padding:clamp(80px,11vw,150px) 0 0}
+.chead{max-width:34rem;margin:0 auto;padding:0 22px;text-align:center}
+.chead h2{font:italic 500 clamp(32px,3.6vw,46px)/1.15 var(--serif);margin:14px 0 0}
+.chead .intro{margin:20px auto 0;color:var(--muted);font-size:19px}
+.prose{max-width:36rem;margin:0 auto;padding-left:22px;padding-right:22px}
+.prose .chead{padding:0}
+.prose > h2{font:italic 500 clamp(32px,3.6vw,44px)/1.15 var(--serif);margin:0 0 22px}
+.prose p{font-size:19.5px}
+.ask{display:inline-block;margin-top:14px;font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--red);padding:8px 0 7px}
+.ask:hover{color:var(--red)}
+.aside{text-align:center;font:italic 500 19px/1.5 var(--serif);color:var(--muted);margin:clamp(44px,5vw,64px) auto 0;padding:0 22px}
+.aside a{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:5px;margin-left:8px;white-space:nowrap}
+
+/* Contents page */
+.contents{max-width:30rem;margin:0 auto;padding-left:22px;padding-right:22px;text-align:center}
+.contents ol{list-style:none;margin:22px 0 0;padding:0;counter-reset:ch;text-align:left}
+.contents li{counter-increment:ch;border-top:1px solid var(--rule)}
+.contents li:last-child{border-bottom:1px solid var(--rule)}
+.contents a{display:grid;grid-template-columns:2.4em 1fr auto;align-items:baseline;gap:6px;padding:13px 2px;text-decoration:none}
+.contents a::before{content:counter(ch,upper-roman);font:500 11px/1 var(--sans);letter-spacing:.12em;color:var(--faint)}
+.contents span{font:500 20px/1.3 var(--serif)}
+.contents i{font:italic 500 16px/1.3 var(--serif);color:var(--muted);text-align:right}
+.contents a:hover span{color:var(--red)}
+@media (max-width:440px){.contents a{grid-template-columns:2.4em 1fr}.contents i{grid-column:2;text-align:left;margin-top:-2px}}
+
+/* Seasonal entries */
+.entry{border-top:1px solid var(--rule);padding:30px 0 6px;margin-top:34px}
+.entry + .entry{margin-top:10px}
+.entry h3,.launch h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:500 26px/1.25 var(--serif);margin:10px 0 12px}
+.amt{font:600 12px/1 var(--sans);letter-spacing:.14em;white-space:nowrap}
+.count{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:16px 0 0}
+
+/* Prices as an index */
+.launch{margin:40px 0 0;padding:26px 0 8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center}
+.lnote-big{font:italic 500 22px/1.45 var(--serif)!important;margin:12px auto 0;max-width:28ch}
+.launch .count{justify-content:center}
+.index{margin:40px 0 0}
+.index > div{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
+.index > div:last-child{border-bottom:1px solid var(--rule)}
+.index dt{font:500 22px/1.3 var(--serif)}
+.index .p{margin:0;font:600 12px/1 var(--sans);letter-spacing:.12em;align-self:center;white-space:nowrap}
+.index .d{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:17px;line-height:1.5}
+
+/* FAQ */
+.faq{margin:36px 0 0;border-bottom:1px solid var(--rule)}
+.faq details{border-top:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;font:500 21px/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 18px/1 var(--sans);color:var(--faint);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq .a p{color:var(--muted);font-size:18px;margin:0 0 18px}
+.inline-link{text-decoration-color:var(--red);text-underline-offset:3px}
+
+/* About */
+#about .lede-left{font:italic 500 24px/1.45 var(--serif);margin:34px 0 20px}
+#about a{text-decoration-color:var(--red);text-underline-offset:3px}
+.about-photo{margin:34px 0 0}
+
+/* Booking */
+.chead.center{max-width:36rem}
+.bform{max-width:40rem;margin:44px auto 0;padding:0 22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:24px 24px}
+.form .full{grid-column:1/-1}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+.field label{display:block;font:500 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field label small{font:400 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:none;color:var(--faint);margin-left:6px}
+.field input,.field select,.field textarea{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--faint);border-radius:0;padding:8px 0 10px;font:500 19px/1.4 var(--serif);-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--red)}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;cursor:pointer}
+.field select option{color:#1A1C1D;background:#FAF9F5}
+.field textarea{min-height:90px;resize:vertical}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+.fmsg{font:italic 500 17px/1.4 var(--serif);color:var(--red);margin:0}
+.fmsg:empty{display:none}
+.fnote{font-size:15px;color:var(--muted);line-height:1.5}
+.fnote button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.direct{margin-top:44px;padding-top:26px;border-top:1px solid var(--rule);text-align:center}
+.direct .cta{justify-content:center;margin-top:16px}
+.direct .btn{text-transform:none;letter-spacing:.04em;font-size:13px}
+.direct .label{font:500 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+/* Colophon */
+.colophon{max-width:34rem;margin:clamp(100px,12vw,160px) auto 0;padding:56px 22px 70px;text-align:center;border-top:1px solid var(--rule)}
+.colophon .z{font:400 40px/1 var(--script);margin:0}
+.colophon .s{font:700 10px/1 var(--sans);letter-spacing:.5em;padding-left:.5em;margin:6px 0 30px}
+.colophon .sc{margin-bottom:10px}
+.colophon p{font-size:16px;color:var(--muted);line-height:1.6}
+.nw{white-space:nowrap}
+
+/* Wildlife page title */
+.wild-title{font:italic 500 clamp(44px,6vw,72px)/1.1 var(--serif);margin:14px 0 0}
+p.sc,.prose p.sc,.chead p.sc{font-size:11px;line-height:1.4}
+.short{display:none}
+@media (max-width:520px){.long{display:none}.short{display:inline}}
+/* Viewer */
+.lb{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px}
+.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));color:#9AA3A1;font:400 11.5px/1.5 var(--mono);border-top:1px solid #1b2022}
+.lb .bar .t{color:#F1F2EE;font:italic 400 20px/1.3 var(--serif)}
+.lb .ctrl{display:flex;gap:6px;flex:none}
+.lb button{background:none;border:1px solid #30383a;color:#F1F2EE;width:42px;height:42px;cursor:pointer;font:400 20px/1 var(--serif)}
+.lb button:hover{border-color:#F1F2EE}
+.lb .x{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);font:400 14px/1 var(--sans)}
+</style>
+<script>
+try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="sc" href="./">Home</a>
+  <a class="brand" href="./" aria-label="Zachery Seymour, home"><span class="z">Zachery</span><span class="s">SEYMOUR</span></a>
+  <span class="topr">
+    <button class="theme" type="button" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+    <a class="sc" href="./#contact"><span class="long">Book a session</span><span class="short">Book</span></a>
+  </span>
+</header>
+
+<main id="top">
+<section class="title">
+  <p class="sc">Zachery Seymour</p>
+  <h1 class="wild-title">The wildlife work.</h1>
+  <p class="lede">Wildlife and early light, found in the gaps of an ordinary week.</p>
+  <span class="seal" aria-hidden="true"></span>
+</section>
+
+<nav class="chapter contents" aria-label="Contents" style="padding-top:0">
+  <p class="sc">Contents</p>
+  <ol>
+    <li><a href="#latest"><span>One long wait</span><i>A dawn and an osprey</i></a></li>
+    <li><a href="#wild-pockets"><span>Wild Pockets</span><i>One park, a year of lunches</i></a></li>
+    <li><a href="#gallery"><span>Gallery</span><i>Frames from the field</i></a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="latest">
+  <header class="chead"><p class="sc">I &nbsp;·&nbsp; One long wait</p><h2>One morning, one long wait.</h2>
+  <p class="intro">A single Florida dawn spent waiting on an osprey, and everything that turned up around the wait.</p></header>
+  <div class="rows">
+<div class="row"><figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Eye Contact&quot;}">
+  <button class="frame-open" type="button" aria-label="View Eye Contact larger">
+    <img src="osprey-eye-contact.jpg" srcset="osprey-eye-contact-1000.jpg 1000w, osprey-eye-contact-1200.jpg 1200w, osprey-eye-contact.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 63vw, 750px" width="1800" height="771" alt="An osprey soaring overhead with its wings fully spread against a clear blue sky, looking straight down at the camera" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Eye Contact</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.3997" data-info="{&quot;t&quot;: &quot;The Standoff&quot;}">
+  <button class="frame-open" type="button" aria-label="View The Standoff larger">
+    <img src="osprey-standoff.jpg" srcset="osprey-standoff-1000.jpg 1000w, osprey-standoff-1200.jpg 1200w, osprey-standoff.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 37vw, 450px" width="1800" height="1286" alt="Black and white: an osprey perched on a tall bare snag looking down at the camera while a crow on a lower snag faces it across the open sky" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">The Standoff</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Through the Branches&quot;}">
+  <button class="frame-open" type="button" aria-label="View Through the Branches larger">
+    <img src="osprey-branches.jpg" srcset="osprey-branches-1000.jpg 1000w, osprey-branches-1200.jpg 1200w, osprey-branches.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 73vw, 873px" width="1800" height="1013" alt="An osprey perched among bare branches against a blue sky, framed by dark out-of-focus limbs in the foreground, its yellow eyes on the camera" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Through the Branches</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:0.6667" data-info="{&quot;t&quot;: &quot;First Color of Fall&quot;}">
+  <button class="frame-open" type="button" aria-label="View First Color of Fall larger">
+    <img src="osprey-fall.jpg" srcset="osprey-fall-1000.jpg 1000w, osprey-fall.jpg 1200w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 27vw, 327px" width="1200" height="1800" alt="An osprey seen from below on a bare limb against deep blue sky, with soft yellow and orange autumn leaves blurred across the top of the frame" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">First Color of Fall</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:0.7722" data-info="{&quot;t&quot;: &quot;Heron and Bluegill&quot;}">
+  <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
+    <img src="heron-bluegill.jpg" srcset="heron-bluegill-1000.jpg 1000w, heron-bluegill-1200.jpg 1200w, heron-bluegill.jpg 1390w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 25vw, 300px" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Heron and Bluegill</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Limpkin&quot;}">
+  <button class="frame-open" type="button" aria-label="View Limpkin larger">
+    <img src="limpkin.jpg" srcset="limpkin-1000.jpg 1000w, limpkin-1200.jpg 1200w, limpkin.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 57vw, 681px" width="1800" height="771" alt="A speckled brown limpkin with a long curved bill standing among broad green leaves and tall reeds in warm morning light" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Limpkin</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:1.6000" data-info="{&quot;t&quot;: &quot;Red-bellied Woodpecker&quot;}">
+  <button class="frame-open" type="button" aria-label="View Red-bellied Woodpecker larger">
+    <img src="red-bellied-woodpecker.jpg" srcset="red-bellied-woodpecker-1000.jpg 1000w, red-bellied-woodpecker-1200.jpg 1200w, red-bellied-woodpecker.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 62vw, 738px" width="1800" height="1125" alt="A red-bellied woodpecker at the end of a weathered diagonal limb against a pale blue sky" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Red-bellied Woodpecker</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.0000" data-info="{&quot;t&quot;: &quot;Anhinga, Wings Open&quot;}">
+  <button class="frame-open" type="button" aria-label="View Anhinga, Wings Open larger">
+    <img src="anhinga-wings-open.jpg" srcset="anhinga-wings-open-1000.jpg 1000w, anhinga-wings-open-1200.jpg 1200w, anhinga-wings-open.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 38vw, 462px" width="1800" height="1800" alt="An anhinga perched in a cypress with its silver-patterned wings spread to dry and its beak open" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Anhinga, Wings Open</span></figcaption>
+</figure></div>
+    </div>
+</section>
+
+<section class="chapter" id="wild-pockets">
+  <header class="chead"><p class="sc">II &nbsp;·&nbsp; Wild Pockets</p><h2>One park, a year of lunches.</h2>
+  <p class="intro">For two years I walked the same stretch of sidewalk every day and fell for the small changes. Wild Pockets brings that habit back with a camera: herons working the water's edge, a squirrel with somebody's bread, a stranger on a dock, a man who hauled a keyboard out under an oak. Three lunches a week, thirty minutes each, one year. The series is becoming a book.</p></header>
+  <div class="rows">
+<div class="row"><figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Squirrel Throne&quot;}">
+  <button class="frame-open" type="button" aria-label="View Squirrel Throne larger">
+    <img src="squirrel-throne.jpg" srcset="squirrel-throne-1000.jpg 1000w, squirrel-throne-1200.jpg 1200w, squirrel-throne.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1202" alt="A gray squirrel sitting in the hollow of a tree trunk, holding a piece of bread, the bark rings circling around it" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Squirrel Throne</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Between the Pilings&quot;}">
+  <button class="frame-open" type="button" aria-label="View Between the Pilings larger">
+    <img src="between-the-pilings.jpg" srcset="between-the-pilings-1000.jpg 1000w, between-the-pilings-1200.jpg 1200w, between-the-pilings.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 54vw, 651px" width="1800" height="1013" alt="An anhinga on a floating dock with its wings spread, framed between two wooden pilings" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Between the Pilings</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:1.3333" data-info="{&quot;t&quot;: &quot;The Piano Chap&quot;}">
+  <button class="frame-open" type="button" aria-label="View The Piano Chap larger">
+    <img src="piano-chap.jpg" srcset="piano-chap-1000.jpg 1000w, piano-chap-1200.jpg 1200w, piano-chap.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 550px" width="1800" height="1350" alt="An older man in a white cap playing a keyboard under a large oak by the water, speakers and a portable power station at his feet, apartments on the far shore" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">The Piano Chap</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.5748" data-info="{&quot;t&quot;: &quot;Runner&quot;}">
+  <button class="frame-open" type="button" aria-label="View Runner larger">
+    <img src="runner.jpg" srcset="runner-1000.jpg 1000w, runner-1200.jpg 1200w, runner.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 54vw, 650px" width="1800" height="1143" alt="A man in a dark jacket sitting at the end of a wooden dock above sparkling blue water" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Runner</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:1.5000" data-info="{&quot;t&quot;: &quot;End of Ramp&quot;}">
+  <button class="frame-open" type="button" aria-label="View End of Ramp larger">
+    <img src="end-of-ramp.jpg" srcset="end-of-ramp-1000.jpg 1000w, end-of-ramp-1200.jpg 1200w, end-of-ramp.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1200" alt="An End of Ramp sign and a row of weathered pilings standing in choppy high water" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">End of Ramp</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;High Water&quot;}">
+  <button class="frame-open" type="button" aria-label="View High Water larger">
+    <img src="high-water.jpg" srcset="high-water-1000.jpg 1000w, high-water-1200.jpg 1200w, high-water.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 54vw, 651px" width="1800" height="1013" alt="A white ibis walking along a dock that disappears under floodwater" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">High Water</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:1.7787" data-info="{&quot;t&quot;: &quot;Two Benches&quot;}">
+  <button class="frame-open" type="button" aria-label="View Two Benches larger">
+    <img src="two-benches.jpg" srcset="two-benches-1000.jpg 1000w, two-benches-1200.jpg 1200w, two-benches.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 54vw, 651px" width="1800" height="1012" alt="Black and white: a concrete bench at the flooded shoreline, with a second bench beyond it half submerged beneath moss-draped trees" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Two Benches</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Wing Span&quot;}">
+  <button class="frame-open" type="button" aria-label="View Wing Span larger">
+    <img src="wing-span.jpg" srcset="wing-span-1000.jpg 1000w, wing-span-1200.jpg 1200w, wing-span.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1202" alt="A white ibis seen from behind with its wings fully spread, landing at the water&#x27;s edge, its reflection below" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Wing Span</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:0.7144" data-info="{&quot;t&quot;: &quot;Anhinga Drying&quot;}">
+  <button class="frame-open" type="button" aria-label="View Anhinga Drying larger">
+    <img src="anhinga-drying.jpg" srcset="anhinga-drying-1000.jpg 1000w, anhinga-drying-1200.jpg 1200w, anhinga-drying.jpg 1286w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 19vw, 227px" width="1286" height="1800" alt="An anhinga standing on the edge of a dock with its silver-patterned wings held open to dry, tail dipping toward the water" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Anhinga Drying</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.0000" data-info="{&quot;t&quot;: &quot;Gallinule Under Moss&quot;}">
+  <button class="frame-open" type="button" aria-label="View Gallinule Under Moss larger">
+    <img src="gallinule-under-moss.jpg" srcset="gallinule-under-moss-1000.jpg 1000w, gallinule-under-moss-1200.jpg 1200w, gallinule-under-moss.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 27vw, 318px" width="1800" height="1800" alt="A common gallinule swimming beneath hanging moss among green reflections" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Gallinule Under Moss</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:2.0548" data-info="{&quot;t&quot;: &quot;Hunting Heron&quot;}">
+  <button class="frame-open" type="button" aria-label="View Hunting Heron larger">
+    <img src="hunting-heron.jpg" srcset="hunting-heron-1000.jpg 1000w, hunting-heron-1200.jpg 1200w, hunting-heron.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 55vw, 654px" width="1800" height="876" alt="A great blue heron wading in profile through shallow water at the grassy edge" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Hunting Heron</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:1.7769" data-info="{&quot;t&quot;: &quot;Two Ibis&quot;}">
+  <button class="frame-open" type="button" aria-label="View Two Ibis larger">
+    <img src="two-ibis.jpg" srcset="two-ibis-1000.jpg 1000w, two-ibis-1200.jpg 1200w, two-ibis.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 43vw, 519px" width="1800" height="1013" alt="Two white ibis standing on a dock, their curved orange bills overlapping, against sparkling out-of-focus water" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Two Ibis</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Deck Gap&quot;}">
+  <button class="frame-open" type="button" aria-label="View Deck Gap larger">
+    <img src="deck-gap.jpg" srcset="deck-gap-1000.jpg 1000w, deck-gap-1200.jpg 1200w, deck-gap.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 57vw, 681px" width="1800" height="771" alt="A small brown anole peeking up from a gap between concrete deck planks" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Deck Gap</span></figcaption>
+</figure></div>
+    </div>
+</section>
+
+<section class="chapter" id="gallery">
+  <header class="chead"><p class="sc">III &nbsp;·&nbsp; Gallery</p><h2>Frames from the field.</h2>
+  <p class="intro">Finished work from outside the series.</p></header>
+  <div class="rows">
+<div class="row"><figure class="frame " style="--ar:0.7500" data-info="{&quot;t&quot;: &quot;Pileated Woodpecker&quot;}">
+  <button class="frame-open" type="button" aria-label="View Pileated Woodpecker larger">
+    <img src="woodpecker.jpg" srcset="woodpecker-1000.jpg 1000w, woodpecker-1200.jpg 1200w, woodpecker.jpg 1350w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 19vw, 230px" width="1350" height="1800" alt="A pileated woodpecker with a red crest clinging to a weathered tree trunk beside green leaves" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Pileated Woodpecker</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:0.6678" data-info="{&quot;t&quot;: &quot;Great Egret&quot;}">
+  <button class="frame-open" type="button" aria-label="View Great Egret larger">
+    <img src="egret.jpg" srcset="egret-1000.jpg 1000w, egret.jpg 1202w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 17vw, 205px" width="1202" height="1800" alt="A great egret standing in tall grass with prey in its bill" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Great Egret</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Water Lily&quot;}">
+  <button class="frame-open" type="button" aria-label="View Water Lily larger">
+    <img src="water-lily.jpg" srcset="water-lily-1000.jpg 1000w, water-lily-1200.jpg 1200w, water-lily.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 38vw, 459px" width="1800" height="1202" alt="A white water lily blooming among lily pads on dark blue water" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Water Lily</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:0.9994" data-info="{&quot;t&quot;: &quot;Bloom&quot;}">
+  <button class="frame-open" type="button" aria-label="View Bloom larger">
+    <img src="bloom.jpg" srcset="bloom-1000.jpg 1000w, bloom-1200.jpg 1200w, bloom.jpg 1799w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 26vw, 306px" width="1799" height="1800" alt="A round magenta flower head on a thin stem against a soft blue and white sky" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Bloom</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:3.1972" data-info="{&quot;t&quot;: &quot;Kite Day&quot;}">
+  <button class="frame-open" type="button" aria-label="View Kite Day larger">
+    <img src="kite.jpg" srcset="kite-1000.jpg 1000w, kite-1200.jpg 1200w, kite.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 80vw, 960px" width="1800" height="563" alt="A kiteboarder skimming across choppy dark blue water, an orange kite high on the left above a tree-lined shore" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Kite Day</span></figcaption>
+</figure>
+<figure class="frame " style="--ar:0.8000" data-info="{&quot;t&quot;: &quot;Water Hyacinth&quot;}">
+  <button class="frame-open" type="button" aria-label="View Water Hyacinth larger">
+    <img src="hyacinth.jpg" srcset="hyacinth-1000.jpg 1000w, hyacinth-1200.jpg 1200w, hyacinth.jpg 1440w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 20vw, 240px" width="1440" height="1800" alt="A purple water hyacinth flower with a yellow spot, close up against green leaves" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Water Hyacinth</span></figcaption>
+</figure></div>
+    </div>
+  <p class="aside">The same patience, pointed at your family. <a href="./#contact">Check my date</a></p>
+</section>
+</main>
+
+<footer class="colophon">
+  <p class="z">Zachery</p><p class="s">SEYMOUR</p>
+  <p>All photographs &copy; Zachery Seymour; not for reuse without permission.<br><a href="./">Family portraits and booking</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a></p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" id="lbClose" aria-label="Close">✕</button>
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <div class="bar">
+    <div><div class="t" id="lbT"></div><div id="lbS"></div></div>
+    <div class="ctrl"><button type="button" id="lbPrev" aria-label="Previous photo">‹</button><button type="button" id="lbNext" aria-label="Next photo">›</button></div>
+  </div>
+</div>
+
+<script>
+/* Launch rate counter. When a launch-rate family session books, lower LAUNCH_LEFT by one
+   (and match the "5 of 5" fallback text in the hero strip and the Launch rate block). At 0 both hide. */
+(function(){
+  var LAUNCH_LEFT=5, LAUNCH_OF=5;
+  var strip=document.querySelector("[data-launch-strip]"), band=document.getElementById("launch");
+  if(LAUNCH_LEFT<=0){if(strip)strip.style.display="none";if(band)band.style.display="none";
+    var lo=document.querySelector("[data-launch-option]");if(lo)lo.parentNode.removeChild(lo);
+    var sp=document.querySelector("[data-see-prices]");if(sp)sp.hidden=false;return;}
+  [].forEach.call(document.querySelectorAll("[data-pips]"),function(el){
+    el.innerHTML="";
+    for(var k=0;k<LAUNCH_OF;k++){var d=document.createElement("span");d.className="pip"+(k<LAUNCH_LEFT?"":" taken");el.appendChild(d);}
+  });
+  var c=document.querySelector("[data-launch-count]"); if(c)c.textContent=LAUNCH_LEFT+" of "+LAUNCH_OF+" spots left";
+  var t=document.querySelector("[data-launch-strip-text]"); if(t)t.textContent="Launch rate: "+LAUNCH_LEFT+" of "+LAUNCH_OF+" family sessions left at $199";
+})();
+</script>
+<script>
+/* Valentine's mini day counter. When a mini slot is paid, lower MINI_LEFT by one (and match the
+   "6 of 6" fallback text in the Valentine's minis block). At 0 it reads "Sold out"; after MINI_END
+   the block and the form option hide themselves. */
+(function(){
+  var MINI_LEFT=6, MINI_OF=6, MINI_END=new Date("2027-02-08T00:00:00-05:00");
+  var box=document.querySelector("[data-mini]"), opt=document.querySelector("[data-mini-option]");
+  if(!box)return;
+  var ms=document.querySelector("[data-mini-strip]");
+  if(new Date()>=MINI_END||MINI_LEFT<=0){if(ms)ms.style.display="none";}
+  else if(ms){var mp=ms.querySelector("[data-mini-strip-pips]");if(mp){mp.innerHTML="";for(var j=0;j<MINI_OF;j++){var s=document.createElement("span");s.className="pip"+(j<MINI_LEFT?"":" taken");mp.appendChild(s);}}
+    var mt=ms.querySelector("[data-mini-strip-text]");if(mt)mt.textContent="Valentine's minis, Feb 6: "+MINI_LEFT+" of "+MINI_OF+" slots left";}
+  if(new Date()>=MINI_END){box.style.display="none";if(opt)opt.parentNode.removeChild(opt);return;}
+  var p=box.querySelector("[data-mini-pips]");
+  if(p){p.innerHTML="";for(var k=0;k<MINI_OF;k++){var d=document.createElement("span");d.className="pip"+(k<MINI_LEFT?"":" taken");p.appendChild(d);}}
+  var c=box.querySelector("[data-mini-count]");
+  if(MINI_LEFT<=0){if(c)c.textContent="Sold out";var b=box.querySelector("[data-pick]");if(b)b.style.display="none";if(opt)opt.parentNode.removeChild(opt);}
+  else if(c)c.textContent=MINI_LEFT+" of "+MINI_OF+" slots left";
+})();
+</script>
+<script>
+/* Inquiry form: no server. It builds a message and opens the visitor's own email or texting app
+   (or copies it). Email subject starts with "Session inquiry" so a Gmail filter can label it. */
+(function(){
+  var f=document.getElementById("inquire"); if(!f)return;
+  var msg=document.getElementById("f-msg"), TO="Zachseymourphotos@gmail.com", SMS="sms:+13212748672";
+  function v(n){return (f.elements[n].value||"").trim();}
+  function typeText(){var sel=f.elements.type;return sel.value?sel.options[sel.selectedIndex].text:"";}
+  function ok(){
+    var miss=[],first=null;
+    if(!v("name")){miss.push("your name");first=first||"name";}
+    if(!f.elements.type.value){miss.push("what you're booking");first=first||"type";}
+    if(!v("date")&&f.elements.type.value!=="gift"){miss.push("a date (or \"flexible\")");first=first||"date";}
+    if(miss.length){msg.textContent="Please add "+miss.join(", ")+".";f.elements[first].focus();return false;}
+    msg.textContent="";return true;
+  }
+  function lines(){
+    var L=["Name: "+v("name"),"Booking: "+typeText()];
+    if(v("date"))L.push("Date: "+v("date"));
+    if(v("people"))L.push("People: "+v("people"));
+    if(v("notes"))L.push("Notes: "+v("notes"));
+    return L;
+  }
+  function emailText(){return "Hi Zach,\r\n\r\nI'd like to check your availability.\r\n\r\n"+lines().join("\r\n")+"\r\n\r\n(Sent from the form at zacheryseymour.com)";}
+  function smsText(){
+    if(f.elements.type.value==="gift"){var g="Hi Zach, this is "+v("name")+". I'd like to buy a gift certificate.";if(v("notes"))g+=" "+v("notes");return g;}
+    var ty=f.elements.type.value==="launch"?"family session at the launch rate":(typeText()==="Something else"?"shoot":typeText().toLowerCase());
+    var t="Hi Zach, this is "+v("name")+". I'd like to check your availability for a "+ty+" on "+v("date");
+    if(v("people"))t+=" ("+v("people")+" people)";
+    t+=".";if(v("notes"))t+=" "+v("notes");return t;
+  }
+  function copy(text){
+    function done(){msg.textContent="Copied. Paste it into an email to "+TO+" or a text to (321) 274-8672.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="absolute";ta.style.left="-9999px";document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){msg.textContent="Copy didn't work here. Please email "+TO+".";}document.body.removeChild(ta);}
+  }
+  f.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-send]"):null; if(!b)return;
+    e.preventDefault(); if(!ok())return;
+    var how=b.getAttribute("data-send");
+    if(how==="email"){
+      var subj="Session inquiry: "+typeText()+(v("date")?", "+v("date"):"");
+      location.href="mailto:"+TO+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(emailText());
+      msg.textContent="Your email app should open with this filled in. If nothing opened, use Copy the message below.";
+    }else if(how==="text"){
+      location.href=SMS+"?&body="+encodeURIComponent(smsText());
+      msg.textContent="Your texting app should open with this filled in. On a computer, email works better.";
+    }else{copy(emailText().replace(/\r\n/g,"\n"));}
+  });
+  [].forEach.call(document.querySelectorAll('[data-pick="launch"]'),function(a){
+    a.addEventListener("click",function(){if(f.querySelector("[data-launch-option]"))f.elements.type.value="launch";});
+  });
+  [].forEach.call(document.querySelectorAll('[data-pick="mini"],[data-pick="gift"]'),function(a){
+    a.addEventListener("click",function(){var p=a.getAttribute("data-pick");
+      if(f.querySelector('option[value="'+p+'"]'))f.elements.type.value=p;
+      if(p==="mini"&&!v("date"))f.elements.date.value="Saturday, Feb 6";
+      if(p==="gift"&&!v("notes"))f.elements.notes.value="Gift certificate for: mini session, headshot or family session? Who it's for:";});
+  });
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("themeBtn");
+  btn.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+    var next=cur==="light"?"dark":"light"; root.setAttribute("data-theme",next);
+    try{localStorage.setItem("zs-theme",next)}catch(e){}
+  });
+  var frames=[].slice.call(document.querySelectorAll(".frame[data-info]"));
+  var lb=document.getElementById("lb"),img=document.getElementById("lbImg"),T=document.getElementById("lbT"),S=document.getElementById("lbS"),i=0,last=null;
+  function show(n){i=(n+frames.length)%frames.length;var f=frames[i],d=JSON.parse(f.getAttribute("data-info")),src=f.querySelector("img");
+    img.src=src.getAttribute("src");img.alt=src.alt;T.textContent=d.t;}
+  function open(n){last=document.activeElement;show(n);lb.classList.add("open");document.body.style.overflow="hidden";document.getElementById("lbClose").focus();}
+  function close(){lb.classList.remove("open");document.body.style.overflow="";if(last)last.focus();}
+  frames.forEach(function(f,n){f.querySelector(".frame-open").addEventListener("click",function(){open(n)})});
+  document.getElementById("lbClose").onclick=close;
+  document.getElementById("lbPrev").onclick=function(){show(i-1)};
+  document.getElementById("lbNext").onclick=function(){show(i+1)};
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("stage"))close()});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")close();else if(e.key==="ArrowRight")show(i+1);else if(e.key==="ArrowLeft")show(i-1);});
+  var x0=null;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null},{passive:true});
+})();
+</script>
+</body>
+</html>
