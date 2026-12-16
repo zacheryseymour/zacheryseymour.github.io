@@ -78,246 +78,176 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@400;500&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
+/* Photo book (Dec 16, 2026): paper, quiet type, one photograph at a time.
+   Cormorant Garamond for reading, Archivo small caps for labels, Kaushan only in the wordmark,
+   one red dot as the only color. */
 :root{
-  --red:#E5484D;
-  --bg:#0E1113; --fg:#ECEEEA; --muted:#8D9695; --faint:#5E6766; --line:#22292B;
-  --logo-ink:none; --logo-light:block;
+  --paper:#FAF9F5; --ink:#1A1C1D; --muted:#5E6364; --faint:#8C9091; --rule:#DCDAD2; --red:#D8434A;
+  --bg:var(--paper); --fg:var(--ink);
   --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"Archivo",system-ui,sans-serif;
   --script:"Kaushan Script",cursive;
-  color-scheme:dark;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){--bg:#F3F3EE;--fg:#15191A;--muted:#5D6563;--faint:#8E9592;--line:#D9DAD3;--logo-ink:block;--logo-light:none;color-scheme:light}
-}
-:root[data-theme="light"]{--bg:#F3F3EE;--fg:#15191A;--muted:#5D6563;--faint:#8E9592;--line:#D9DAD3;--logo-ink:block;--logo-light:none;color-scheme:light}
+:root[data-theme="dark"]{--paper:#121415;--ink:#E9E7E1;--muted:#A3A7A6;--faint:#7A7F7F;--rule:#2A2E2F;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#121415;--ink:#E9E7E1;--muted:#A3A7A6;--faint:#7A7F7F;--rule:#2A2E2F;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 var(--sans);transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 19px/1.65 var(--serif);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 img{display:block;max-width:100%;height:auto}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-@media (max-width:560px){.wrap{width:calc(100% - 36px)}}
+a{color:inherit}
+p{margin:0 0 1em}
+.sc{font:500 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.sc.red{color:var(--red)}
+a.sc:hover{color:var(--ink)}
 
-/* Type */
-.label{font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;display:flex;align-items:center;gap:12px}
-.label::before{content:"";width:24px;height:1px;background:currentColor;opacity:.6}
-.display{font:400 clamp(40px,5.6vw,76px)/1.04 var(--serif);letter-spacing:-.01em;margin:0}
-.display em{font-style:italic;font-weight:400}
-h2{font:400 clamp(34px,4.2vw,56px)/1.08 var(--serif);letter-spacing:-.005em;margin:0}
-h2 em{font-style:italic}
-h3{font:500 26px/1.15 var(--serif);margin:0}
-p{margin:0 0 1.1em}
-.body{color:var(--muted);max-width:58ch}
-.body strong{color:var(--fg);font-weight:500}
-.lede{font:400 clamp(20px,1.7vw,23px)/1.55 var(--serif);color:var(--fg);max-width:44ch}
+/* Running header */
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px clamp(18px,4vw,48px);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .brand{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.top .brand .z{font:400 20px/1 var(--script)}
+.top .brand .s{font:700 7.5px/1 var(--sans);letter-spacing:.42em;margin-top:3px;padding-left:.42em}
+.topr{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.top .sc{padding:12px 0}
+.theme{background:none;border:0;color:var(--muted);width:32px;height:32px;padding:0;cursor:pointer;display:grid;place-items:center}
+.theme svg{width:14px;height:14px}
+@media (max-width:520px){.top .sc{font-size:10px;letter-spacing:.18em}}
 
-/* Header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand .logo{width:30px;height:auto}
-.logo.ink{display:var(--logo-ink)} .logo.light{display:var(--logo-light)}
-.wm{display:flex;flex-direction:column;line-height:1}
-.wm .z{font:400 20px/.9 var(--script)}
-.wm .s{font:800 9px/1 var(--sans);letter-spacing:.32em;margin-top:4px}
-.nav{display:flex;align-items:center;gap:30px}
-.nav a{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}
-.nav a:hover{color:var(--fg)}
-.nav a.sub{color:var(--fg);display:inline-flex;align-items:center;gap:9px;padding:16px 0 16px 10px}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
-.theme{background:none;border:0;color:var(--muted);width:30px;height:30px;cursor:pointer;display:grid;place-items:center;padding:0}
-.theme:hover{color:var(--fg)}
-.theme svg{width:15px;height:15px}
-.nav a{white-space:nowrap}
-@media (max-width:1120px){.nav{gap:20px}}
-@media (max-width:980px){.nav a.l{display:none}.nav{gap:18px}}
+/* Title page */
+.title{text-align:center;padding:clamp(72px,12vw,150px) 22px clamp(56px,8vw,96px)}
+.wm-big{margin:0;font-weight:400;line-height:1}
+.wm-big .z{display:block;font:400 clamp(64px,9vw,112px)/1 var(--script)}
+.wm-big .s{display:block;font:700 clamp(11px,1.1vw,14px)/1 var(--sans);letter-spacing:.5em;padding-left:.5em;margin-top:8px}
+.title .lede{font:italic 500 clamp(24px,2.6vw,32px)/1.35 var(--serif);max-width:22ch;margin:clamp(30px,4vw,44px) auto 0}
+.seal{display:block;width:9px;height:9px;border-radius:50%;background:var(--red);margin:30px auto 0}
+.title .meta{font:500 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:24px}
+.notes{display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 0}
+.notes a{display:inline-flex;align-items:center;gap:10px;font:italic 500 18px/1.4 var(--serif);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.notes a:hover{border-color:var(--ink)}
+.seeprices[hidden]{display:none}
+.pips{display:inline-flex;gap:5px;align-items:center}
+.pip{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+.pip.taken{background:transparent;border:1px solid currentColor;opacity:.45}
 
-/* Buttons: quiet, rectangular */
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:12px;font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:17px 24px;border:1px solid var(--fg);transition:background .2s,color .2s}
-.btn.solid{background:var(--fg);color:var(--bg)}
-.btn.solid:hover{background:transparent;color:var(--fg)}
-.btn.line{color:var(--fg)}
-.btn.line:hover{background:var(--fg);color:var(--bg)}
-.handle{font:400 12px/1.5 var(--mono);color:var(--faint);margin-top:18px}
-
-/* Hero */
-.hero{padding:clamp(48px,8vw,120px) 0 clamp(64px,9vw,130px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
-.hero .text .lede{margin-top:30px}
-.hero figure{margin:0;justify-self:end;width:100%;max-width:500px}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero figure{justify-self:start}}
-
-/* Photo + caption (captions sit on the page, like a plate in a book) */
-.frame{margin:0;min-width:0;display:flex;flex-direction:column}
+/* Plates */
+.plate-wrap{max-width:1240px;margin:0 auto}
+.frame{margin:0;min-width:0;display:flex;flex-direction:column;counter-increment:plate}
+main{counter-reset:plate}
 .frame-open{all:unset;cursor:zoom-in;display:block}
-.frame-open:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-.frame img{width:100%;height:auto;aspect-ratio:var(--ar);transition:opacity .3s}
-.frame-open:hover img{opacity:.92}
-.frame figcaption{padding:12px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-.frame .ttl{font:italic 400 18px/1.3 var(--serif);color:var(--fg)}
-.frame .ro{font:400 11px/1.5 var(--mono);color:var(--faint);letter-spacing:.02em}
-.frame .lens{flex-basis:100%;margin-top:-2px}
-
-/* Sections */
-section.block{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-
-/* Channel list */
-.list{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,72px);counter-reset:n}
-.list li{border-top:1px solid var(--line);padding:26px 0 30px;display:grid;grid-template-columns:44px 1fr;gap:0 10px;counter-increment:n}
-.list li::before{content:counter(n,upper-roman);font:italic 400 20px/1.2 var(--serif);color:var(--faint)}
-.list h3{font-size:24px;margin-bottom:8px}
-.list p{color:var(--muted);margin:0;font-size:15.5px}
-@media (max-width:700px){.list{grid-template-columns:1fr}}
-.quote{margin:clamp(48px,6vw,80px) 0 0;padding:0;font:italic 400 clamp(24px,2.6vw,34px)/1.35 var(--serif);max-width:30ch}
-.quote cite{display:block;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:20px}
-
-/* Wild Pockets */
-.series-title{font:italic 400 clamp(56px,8vw,112px)/.95 var(--serif);margin:0;letter-spacing:-.01em}
-.series-sub{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:18px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 0;margin:30px 0 0;padding:0;list-style:none;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.facts li:not(:last-child)::after{content:"/";margin:0 14px;color:var(--faint)}
-
-/* Rows: widths follow aspect ratio, so heights match and nothing is cropped */
-.rows{display:flex;flex-direction:column;gap:clamp(36px,4vw,56px);margin-top:clamp(48px,6vw,88px)}
-.row{display:flex;gap:clamp(18px,2vw,28px);align-items:flex-start}
+.frame-open:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.frame img{width:100%;height:auto;aspect-ratio:var(--ar)}
+.frame figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px 0}
+.frame .ttl{font:italic 500 18px/1.3 var(--serif)}
+.frame figcaption::after{content:"Plate " counter(plate);font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.plate-full figcaption{padding-left:clamp(18px,3vw,24px);padding-right:clamp(18px,3vw,24px)}
+@media (min-width:1241px){.plate-full figcaption{padding-left:2px;padding-right:2px}}
+.rows{display:flex;flex-direction:column;gap:clamp(48px,6vw,88px);max-width:1180px;margin:clamp(40px,5vw,64px) auto 0;padding:0 clamp(18px,4vw,40px)}
+.row{display:flex;gap:clamp(16px,2vw,28px);align-items:flex-start}
 .row .frame{flex:var(--ar) 1 0}
-@media (max-width:640px){.row{flex-direction:column;gap:clamp(36px,4vw,56px)}.row .frame{flex:none;width:100%}}
+@media (max-width:640px){.row{flex-direction:column;gap:clamp(48px,6vw,88px)}.row .frame{flex:none;width:100%}}
+
+/* Chapters */
+.chapter{padding:clamp(80px,11vw,150px) 0 0}
+.chead{max-width:34rem;margin:0 auto;padding:0 22px;text-align:center}
+.chead h2{font:italic 500 clamp(32px,3.6vw,46px)/1.15 var(--serif);margin:14px 0 0}
+.chead .intro{margin:20px auto 0;color:var(--muted);font-size:19px}
+.prose{max-width:36rem;margin:0 auto;padding-left:22px;padding-right:22px}
+.prose .chead{padding:0}
+.prose > h2{font:italic 500 clamp(32px,3.6vw,44px)/1.15 var(--serif);margin:0 0 22px}
+.prose p{font-size:19.5px}
+.ask{display:inline-block;margin-top:14px;font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--red);padding:8px 0 7px}
+.ask:hover{color:var(--red)}
+.aside{text-align:center;font:italic 500 19px/1.5 var(--serif);color:var(--muted);margin:clamp(44px,5vw,64px) auto 0;padding:0 22px}
+.aside a{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:5px;margin-left:8px;white-space:nowrap}
+
+/* Contents page */
+.contents{max-width:30rem;margin:0 auto;padding-left:22px;padding-right:22px;text-align:center}
+.contents ol{list-style:none;margin:22px 0 0;padding:0;counter-reset:ch;text-align:left}
+.contents li{counter-increment:ch;border-top:1px solid var(--rule)}
+.contents li:last-child{border-bottom:1px solid var(--rule)}
+.contents a{display:grid;grid-template-columns:2.4em 1fr auto;align-items:baseline;gap:6px;padding:13px 2px;text-decoration:none}
+.contents a::before{content:counter(ch,upper-roman);font:500 11px/1 var(--sans);letter-spacing:.12em;color:var(--faint)}
+.contents span{font:500 20px/1.3 var(--serif)}
+.contents i{font:italic 500 16px/1.3 var(--serif);color:var(--muted);text-align:right}
+.contents a:hover span{color:var(--red)}
+@media (max-width:440px){.contents a{grid-template-columns:2.4em 1fr}.contents i{grid-column:2;text-align:left;margin-top:-2px}}
+
+/* Seasonal entries */
+.entry{border-top:1px solid var(--rule);padding:30px 0 6px;margin-top:34px}
+.entry + .entry{margin-top:10px}
+.entry h3,.launch h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:500 26px/1.25 var(--serif);margin:10px 0 12px}
+.amt{font:600 12px/1 var(--sans);letter-spacing:.14em;white-space:nowrap}
+.count{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:16px 0 0}
+
+/* Prices as an index */
+.launch{margin:40px 0 0;padding:26px 0 8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center}
+.lnote-big{font:italic 500 22px/1.45 var(--serif)!important;margin:12px auto 0;max-width:28ch}
+.launch .count{justify-content:center}
+.index{margin:40px 0 0}
+.index > div{display:grid;grid-template-columns:1fr auto;column-gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
+.index > div:last-child{border-bottom:1px solid var(--rule)}
+.index dt{font:500 22px/1.3 var(--serif)}
+.index .p{margin:0;font:600 12px/1 var(--sans);letter-spacing:.12em;align-self:center;white-space:nowrap}
+.index .d{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:17px;line-height:1.5}
+
+/* FAQ */
+.faq{margin:36px 0 0;border-bottom:1px solid var(--rule)}
+.faq details{border-top:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;font:500 21px/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 18px/1 var(--sans);color:var(--faint);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq .a p{color:var(--muted);font-size:18px;margin:0 0 18px}
+.inline-link{text-decoration-color:var(--red);text-underline-offset:3px}
 
 /* About */
-.gear{margin:34px 0 0;padding:0;list-style:none;font:400 13px/1.4 var(--mono);max-width:520px}
-.gear li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
-.gear li:last-child{border-bottom:1px solid var(--line)}
-.gear span:last-child{color:var(--faint);text-align:right}
-.mark{width:72px;margin-top:40px;opacity:.9}
+#about .lede-left{font:italic 500 24px/1.45 var(--serif);margin:34px 0 20px}
+#about a{text-decoration-color:var(--red);text-underline-offset:3px}
+.about-photo{margin:34px 0 0}
 
-/* Closing */
-.closing{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px)}
-.closing h3{font-size:clamp(28px,3vw,38px);margin:0 0 16px}
-.closing p{color:var(--muted);max-width:44ch}
-.closing .btn{margin-top:14px}
-@media (max-width:760px){.closing{grid-template-columns:1fr}}
-
-/* What to expect */
-.faq{margin:0;padding:0;border-bottom:1px solid var(--line)}
-.faq details{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:500 22px/1.25 var(--serif);color:var(--fg)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 22px/1 var(--sans);color:var(--muted);flex:none;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-.faq .a{color:var(--muted);max-width:60ch;padding:0 0 24px}
-.faq .a p{margin:0 0 .8em}
-.faq .a p:last-child{margin:0}
-.inline-link{color:var(--fg);text-underline-offset:3px}
-
-/* Prices */
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,72px);margin-top:clamp(40px,5vw,64px)}
-@media (max-width:760px){.prices{grid-template-columns:1fr}}
-.pgroup{border-top:1px solid var(--line);padding:26px 0 30px}
-.pgroup .label{margin-bottom:6px}
-.pitem{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}
-.pitem h3{font-size:clamp(24px,2.4vw,30px)}
-.amt{font:500 clamp(22px,2.2vw,27px)/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
-.amt small{font:500 12px/1 var(--sans);color:var(--muted);letter-spacing:.04em;margin-left:5px}
-.pdet{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:46ch}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* Launch rate: the one loud block on the page */
-.launch{background:var(--fg);color:var(--bg);margin-top:clamp(40px,5vw,64px);padding:clamp(28px,4vw,48px) clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:center}
-@media (max-width:760px){.launch{grid-template-columns:1fr}}
-.launch .label{color:inherit;opacity:.75;margin-bottom:16px}
-.launch h3{font:400 clamp(32px,3.6vw,48px)/1.08 var(--serif);margin:0}
-.launch .lprice{display:flex;align-items:baseline;gap:14px;margin:14px 0 0;font:500 clamp(40px,4.4vw,58px)/1 var(--sans);letter-spacing:-.02em;opacity:1;max-width:none}
-.launch .lprice s{font-size:.42em;font-weight:400;opacity:.55;text-decoration-thickness:1px}
-.launch p{margin:14px 0 0;opacity:.8;font-size:15.5px;max-width:44ch}
-.spots{display:flex;flex-direction:column;gap:16px}
-.pips{display:flex;gap:12px;align-items:center}
-.pip{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
-.pip.taken{background:transparent;border:1px solid currentColor;opacity:.45}
-.spots .count{font:600 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.launch .btn{align-self:flex-start;background:var(--bg);color:var(--fg);border-color:var(--bg)}
-.launch .btn:hover{background:transparent;color:var(--bg)}
-.launch .ltel{font-size:14px;opacity:.8;text-underline-offset:3px;color:inherit}
-.launch .ltel:hover{opacity:1}
-.launch-strip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;padding:13px 16px;border:1px solid var(--fg);text-decoration:none;font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);transition:background .2s,color .2s}
-.launch-strip:hover{background:var(--fg);color:var(--bg)}
-.launch-strip .pips{gap:6px}
-.launch-strip .pip{width:8px;height:8px}
-.launch .lthen{font-size:15.5px;opacity:.85;margin-top:10px}
-.launch .lnote{font-size:13.5px;opacity:.75;margin:0;max-width:30ch;line-height:1.5}
-.nav a.hot{color:var(--fg);display:inline-flex;align-items:center;padding:16px 0}
-.mini-strip{margin-top:10px;border-color:var(--red)}
-.mini-strip .pips{gap:5px}
-.hero .launch-strip{display:flex;width:fit-content;max-width:100%}
-#minis{border-top:4px solid var(--red)}
-#minis .label{color:var(--red)}
-.offers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);margin-top:clamp(32px,4vw,48px)}
-@media (max-width:760px){.offers{grid-template-columns:1fr}}
-.offer{border:1px solid var(--fg);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px}
-.offer .label{margin:0}
-.offer h3{font:400 clamp(28px,3vw,40px)/1.1 var(--serif)}
-.offer .oprice{font:500 clamp(30px,3.2vw,42px)/1 var(--sans);letter-spacing:-.02em;margin:0;color:var(--fg)}
-.offer .oprice small{font-size:.38em;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:10px}
-.offer p{margin:0;color:var(--muted);font-size:15.5px;max-width:46ch}
-.offer .count{font:600 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--fg)}
-.offer .btn{align-self:flex-start;margin-top:auto}
-.nw{white-space:nowrap}
-.micro{font:400 13px/1.5 var(--sans);color:var(--muted);margin:18px 0 0;letter-spacing:.01em}
-.seeprices[hidden]{display:none}
-.seeprices{display:inline-block;margin-top:22px;font:500 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg);text-underline-offset:4px}
-
-/* Quiet repeat of the booking ask between portfolio sections */
-.nudge{margin:clamp(40px,5vw,64px) 0 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
-.nudge p{margin:0;font:italic 400 clamp(20px,1.8vw,24px)/1.4 var(--serif);color:var(--fg)}
-.nudge a{font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--fg);text-underline-offset:4px;display:inline-flex;align-items:center;gap:9px;padding:8px 0}
-
-/* Booking: steps + inquiry form */
-.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"head form" "steps form";gap:0 clamp(40px,6vw,96px);align-items:start}
-.bhead{grid-area:head}.bsteps{grid-area:steps}.bform{grid-area:form;padding-top:6px}
-@media (max-width:860px){.book{grid-template-columns:1fr;grid-template-areas:"head" "form" "steps"}.bform{padding-top:30px}.bsteps{margin-top:20px}}
-.fmsg:empty{margin-top:-22px}
-.steps{list-style:none;margin:34px 0 0;padding:0;counter-reset:s}
-.steps li{border-top:1px solid var(--line);padding:20px 0 22px;display:grid;grid-template-columns:40px 1fr;gap:0 8px;counter-increment:s}
-.steps li::before{content:counter(s);font:italic 400 24px/1.1 var(--serif);color:var(--faint)}
-.steps h3{font-size:23px;margin:0 0 6px}
-.steps p{color:var(--muted);margin:0;font-size:15.5px;max-width:44ch}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+/* Booking */
+.chead.center{max-width:36rem}
+.bform{max-width:40rem;margin:44px auto 0;padding:0 22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:24px 24px}
 .form .full{grid-column:1/-1}
 @media (max-width:560px){.form{grid-template-columns:1fr}}
-.field label{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field label{display:block;font:500 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .field label small{font:400 11px/1.4 var(--sans);letter-spacing:.04em;text-transform:none;color:var(--faint);margin-left:6px}
-.field input,.field select,.field textarea{width:100%;box-sizing:border-box;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--muted);border-radius:0;padding:10px 0 11px;font:400 17px/1.4 var(--sans);-webkit-appearance:none;appearance:none}
-.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;cursor:pointer}
-.field select option{color:#15191A;background:#F3F3EE}
-.field textarea{min-height:92px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--fg);box-shadow:0 1px 0 0 var(--fg)}
-.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
-.form .cta{margin-top:4px}
-.form button.btn{cursor:pointer;font-family:var(--sans);background:transparent;color:var(--fg)}
-.form button.btn.solid{background:var(--fg);color:var(--bg)}
-.form button.btn.solid:hover{background:transparent;color:var(--fg)}
-.form button.btn.line:hover{background:var(--fg);color:var(--bg)}
-.fnote{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55}
-.fnote button{all:unset;cursor:pointer;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-.fmsg{font-size:14px;color:var(--fg);margin:0;min-height:1.5em}
-.direct{margin-top:clamp(36px,4vw,52px);padding-top:24px;border-top:1px solid var(--line)}
-.direct .cta{margin-top:14px}
+.field input,.field select,.field textarea{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--faint);border-radius:0;padding:8px 0 10px;font:500 19px/1.4 var(--serif);-webkit-appearance:none;appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--red)}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;cursor:pointer}
+.field select option{color:#1A1C1D;background:#FAF9F5}
+.field textarea{min-height:90px;resize:vertical}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block;flex:none}
+.fmsg{font:italic 500 17px/1.4 var(--serif);color:var(--red);margin:0}
+.fmsg:empty{display:none}
+.fnote{font-size:15px;color:var(--muted);line-height:1.5}
+.fnote button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.direct{margin-top:44px;padding-top:26px;border-top:1px solid var(--rule);text-align:center}
+.direct .cta{justify-content:center;margin-top:16px}
 .direct .btn{text-transform:none;letter-spacing:.04em;font-size:13px}
+.direct .label{font:500 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 
-footer{border-top:1px solid var(--line);padding:40px 0 48px}
-footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-footer .wm .z{font-size:26px} footer .wm .s{font-size:10px}
-footer small{font:400 11px/1.6 var(--mono);color:var(--faint)}
+/* Colophon */
+.colophon{max-width:34rem;margin:clamp(100px,12vw,160px) auto 0;padding:56px 22px 70px;text-align:center;border-top:1px solid var(--rule)}
+.colophon .z{font:400 40px/1 var(--script);margin:0}
+.colophon .s{font:700 10px/1 var(--sans);letter-spacing:.5em;padding-left:.5em;margin:6px 0 30px}
+.colophon .sc{margin-bottom:10px}
+.colophon p{font-size:16px;color:var(--muted);line-height:1.6}
+.nw{white-space:nowrap}
 
-/* Lightbox */
+p.sc,.prose p.sc,.chead p.sc{font-size:11px;line-height:1.4}
+.short{display:none}
+@media (max-width:520px){.long{display:none}.short{display:inline}}
+/* Viewer */
 .lb{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
 .lb.open{display:flex}
 .lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -329,175 +259,6 @@ footer small{font:400 11px/1.6 var(--mono);color:var(--faint)}
 .lb button:hover{border-color:#F1F2EE}
 .lb .x{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);font:400 14px/1 var(--sans)}
 </style>
-<style id="v3">
-/* ===== v3: brush and viewfinder (Dec 16, 2026) =====
-   Built from Zach's own brand: Kaushan brush script, wide Archivo capitals
-   (the SEYMOUR wordmark), the REC dot, viewfinder brackets, flat cel-shaded
-   color blocks (teal), hibiscus red only for the booking action. */
-:root{
-  --red:#E5484D; --teal:#00A7C2; --ink:#0F1416; --paper:#F3F5F2;
-  --bg:#F3F5F2; --fg:#0F1416; --muted:#4A5257; --faint:#6F787C; --line:#D3D9D5; --mat:#FFFFFF;
-  --serif:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C 50 7 130 4 297 8 L 296 12 C 200 11 110 14 40 19 C 25 20 10 21 4 20 Z' fill='%2300A7C2'/%3E%3C/svg%3E");
-  color-scheme:light;
-}
-:root[data-theme="dark"]{--bg:#0F1416;--fg:#F3F5F2;--muted:#A9B2B5;--faint:#7D878B;--line:#263034;--mat:#182023;color-scheme:dark}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#0F1416;--fg:#F3F5F2;--muted:#A9B2B5;--faint:#7D878B;--line:#263034;--mat:#182023;color-scheme:dark;--logo-ink:none;--logo-light:block}
-}
-:root[data-theme="light"]{--bg:#F3F5F2;--fg:#0F1416;--muted:#4A5257;--faint:#6F787C;--line:#D3D9D5;--mat:#FFFFFF;--logo-ink:block;--logo-light:none;color-scheme:light}
-:root[data-theme="dark"]{--logo-ink:none;--logo-light:block}
-body{font:400 16.5px/1.65 var(--sans)}
-
-/* Labels: a REC dot, not a dash */
-.label{font:500 11px/1.4 var(--mono);letter-spacing:.18em;color:var(--muted);gap:10px}
-.label::before{width:8px;height:8px;border-radius:50%;background:var(--red);opacity:1}
-
-/* Headlines: wide capitals with a brush-script turn */
-.display,h2{font-family:var(--sans);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.005em}
-.display{font-size:clamp(40px,4vw,62px);line-height:.95}
-h2{font-size:clamp(32px,4.4vw,62px);line-height:.96}
-.display em,h2 em{display:block;width:fit-content;font:400 clamp(30px,3.9vw,58px)/1.15 var(--script);text-transform:none;letter-spacing:0;color:var(--red);transform:rotate(-2.5deg);transform-origin:left;margin:.12em 0 0 .08em;padding:0 .1em .2em 0;background:var(--brush) no-repeat 0 100%/100% .3em}
-.display em{font-size:clamp(34px,3.6vw,56px)}
-h3{font:800 22px/1.15 var(--sans);font-stretch:112%;text-transform:uppercase;letter-spacing:.01em}
-.lede{font:400 clamp(19px,1.6vw,22px)/1.55 var(--sans);max-width:46ch}
-.body{color:var(--muted)}
-.inline-link{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
-
-/* Header */
-.top{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:2px solid var(--fg)}
-.wm .z{font-size:21px;line-height:1}
-.wm .s{margin-top:5px}
-.wm .s{font-size:9.5px;font-weight:800}
-.brand .logo{width:34px}
-.nav a{font:700 11px/1 var(--sans);letter-spacing:.16em;color:var(--fg);opacity:.72}
-.nav a:hover{opacity:1}
-.nav a.hot{opacity:1;gap:8px}
-.nav a.hot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
-.nav a.sub{opacity:1}
-
-/* Buttons: flat, bold, a hard offset shadow (cel-shaded) */
-.btn{font:800 12px/1 var(--sans);letter-spacing:.14em;padding:16px 22px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);box-shadow:4px 4px 0 var(--fg);transition:transform .15s,box-shadow .15s,background .2s,color .2s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--fg)}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--fg)}
-.btn.solid,.btn.solid:hover{background:var(--red);color:#0F1416;border-color:#0F1416}
-.btn.solid .dot{background:#0F1416}
-.btn.line:hover{background:var(--bg);color:var(--fg)}
-@media (prefers-reduced-motion: reduce){.btn:hover,.btn:active{transform:none}}
-
-/* Hero: half and half, ink panel beside the photograph at its full frame */
-.hero{background:#0F1416;color:#F3F5F2;padding:0;--fg:#F3F5F2;--muted:#A9B2B5;--bg:#0F1416}
-.hero .wrap{width:100%;max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;align-items:center}
-.hero .text{padding:clamp(48px,6vw,96px) clamp(24px,4.5vw,72px) clamp(48px,6vw,96px) max(24px,calc((100vw - 1200px)/2))}
-.hero .label{color:#A9B2B5}
-.hero .display em{color:var(--red)}
-.hero .lede{color:#E2E7E5;margin-top:26px}
-.hero .micro{color:#A9B2B5}
-.hero figure{max-width:none;justify-self:stretch;position:relative;padding:clamp(14px,2vw,28px) clamp(14px,2vw,28px) clamp(14px,2vw,28px) 0}
-.hero figure .frame-open{position:relative}
-.hero figure .frame-open::before,.hero figure .frame-open::after{content:"";position:absolute;width:34px;height:34px;border:2px solid #F3F5F2;z-index:1;pointer-events:none}
-.hero figure .frame-open::before{top:14px;left:14px;border-right:0;border-bottom:0}
-.hero figure .frame-open::after{bottom:14px;right:14px;border-left:0;border-top:0}
-.hero figure figcaption{padding-top:10px}
-.hero .ttl{color:#A9B2B5}
-.hero .launch-strip{border-color:rgba(243,245,242,.55);color:#F3F5F2}
-.hero .launch-strip:hover{background:#F3F5F2;color:#0F1416}
-.hero .mini-strip{border-color:var(--red)}
-.hero .btn.solid{box-shadow:4px 4px 0 #F3F5F2}
-@media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr}
-  .hero figure{order:-1;padding:0}
-  .hero figure figcaption{padding:8px 18px 0}
-  .hero .text{padding:34px 18px 52px}
-  .hero figure .frame-open::before{top:10px;left:10px;width:24px;height:24px}
-  .hero figure .frame-open::after{bottom:10px;right:10px;width:24px;height:24px}
-}
-
-/* Photographs: matted like prints; titles as a readout */
-.frame-open{background:var(--mat);padding:clamp(6px,.7vw,10px);box-shadow:0 18px 34px -24px rgba(15,20,22,.55)}
-.hero .frame-open{background:none;padding:0;box-shadow:none}
-.frame .ttl{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.frame .ttl::before{content:"\2014\00a0"}
-
-/* Sections */
-section.block{border-top:0}
-section.block + section.block{border-top:2px solid var(--fg)}
-.hero + section.block{border-top:0}
-#seasonal,#contact{border-top:0!important}
-#seasonal + section.block,#contact + section.block{border-top:0}
-
-/* People: a little offset, less like a template grid */
-#people .row:nth-child(2){margin-left:clamp(0px,6vw,90px)}
-@media (max-width:640px){#people .row:nth-child(2){margin-left:0}}
-
-/* Seasonal: a flat teal band, Wind Waker sky */
-#seasonal{background:var(--teal);color:#0F1416;--fg:#0F1416;--muted:#0F1416;--bg:var(--teal)}
-#seasonal .label{color:#0F1416}
-#seasonal h2 em{color:#0F1416;--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15 C 50 7 130 4 297 8 L 296 12 C 200 11 110 14 40 19 C 25 20 10 21 4 20 Z' fill='%23E5484D'/%3E%3C/svg%3E")}
-#seasonal .body{color:#0F1416;opacity:.85}
-.offer{background:#F3F5F2;color:#0F1416;--fg:#0F1416;--muted:#3E474B;--bg:#F3F5F2;border:2px solid #0F1416;box-shadow:8px 8px 0 #0F1416}
-.offer h3{font:900 clamp(24px,2.6vw,34px)/1.05 var(--sans);font-stretch:118%;text-transform:uppercase}
-.offer .oprice{font-weight:900}
-.offer .label{color:#3E474B}
-#minis{border-top:2px solid #0F1416}
-#minis .label{color:#B3262C}
-#minis .label::before{animation:rec 1.6s steps(1) infinite}
-@keyframes rec{50%{opacity:.15}}
-@media (prefers-reduced-motion: reduce){#minis .label::before{animation:none}}
-
-/* Prices */
-.pgroup{border-top:2px solid var(--fg)}
-.pitem h3{font:800 clamp(19px,1.9vw,23px)/1.15 var(--sans);font-stretch:112%}
-.amt{font:900 clamp(22px,2.2vw,28px)/1 var(--sans)}
-.launch{background:#0F1416;color:#F3F5F2;border:2px solid var(--fg);box-shadow:8px 8px 0 var(--red)}
-.launch .label{color:#A9B2B5;opacity:1}
-.launch h3{font:400 clamp(34px,3.6vw,50px)/1.05 var(--script);text-transform:none;color:var(--red);transform:rotate(-2deg);transform-origin:left}
-.launch .lprice{font:900 clamp(44px,4.8vw,64px)/1 var(--sans);font-stretch:118%}
-.launch .btn,.launch .btn:hover{background:var(--red);color:#0F1416;border-color:#F3F5F2;box-shadow:4px 4px 0 #F3F5F2}
-
-/* Booking: an ink band */
-#contact{background:#0F1416;color:#F3F5F2;--fg:#F3F5F2;--muted:#A9B2B5;--faint:#7D878B;--line:#2B3539;--bg:#0F1416}
-#contact .label{color:#A9B2B5}
-#contact .btn.solid{box-shadow:4px 4px 0 #F3F5F2}
-.steps li::before{content:counter(s,decimal-leading-zero);font:900 26px/1 var(--sans);font-stretch:125%;color:var(--red)}
-.steps h3{font-size:18px}
-.field label{font:500 11px/1.4 var(--mono);letter-spacing:.14em}
-.field input,.field select,.field textarea{border-bottom:2px solid var(--muted)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--teal)}
-.field select option{color:#0F1416;background:#F3F5F2}
-
-/* Quiet nudges become a brush note */
-.nudge{border-top:2px solid var(--fg)}
-.nudge p{font:400 clamp(24px,2.4vw,32px)/1.25 var(--script)}
-.nudge a{font:800 12px/1.5 var(--sans);letter-spacing:.16em}
-
-/* FAQ */
-.faq{border-bottom:2px solid var(--fg)}
-.faq details{border-top:1px solid var(--line)}
-.faq details:first-child{border-top:2px solid var(--fg)}
-.faq summary{font:700 19px/1.3 var(--sans)}
-.faq summary::after{font:800 24px/1 var(--sans);color:var(--red)}
-
-/* Wild Pockets: the series title in brush */
-.series-title{font:400 clamp(64px,8.5vw,124px)/.95 var(--script)!important;text-transform:none!important;color:var(--fg);transform:rotate(-3deg);transform-origin:left}
-.series-sub,.facts{font:500 11px/1.4 var(--mono);letter-spacing:.16em}
-
-/* About */
-#about .mark{width:min(220px,50%);margin-top:34px}
-.gear{font:400 13px/1.4 var(--mono)}
-
-/* Form buttons follow the same system */
-.form button.btn{background:var(--bg);color:var(--fg)}
-.form button.btn.solid,.form button.btn.solid:hover{background:var(--red);color:#0F1416;border-color:#0F1416}
-.form button.btn.line:hover{background:var(--bg);color:var(--fg)}
-
-/* Footer */
-footer{border-top:2px solid var(--fg)}
-footer .wm .z{font-size:34px}
-footer .wm .s{font-size:12px}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F3F5F2;--fg:#0F1416;--muted:#4A5257;--faint:#6F787C;--line:#D3D9D5;--mat:#FFFFFF}}
-</style>
 <script>
 try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
 </script>
@@ -505,64 +266,61 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Zachery Seymour Photography, home">
-      <img class="logo ink" src="logo-ink.png" width="249" height="256" alt="">
-      <img class="logo light" src="logo-light.png" width="249" height="256" alt="">
-      <span class="wm"><span class="z">Zachery</span><span class="s">SEYMOUR</span></span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a class="hot" href="#seasonal">Seasonal</a>
-      <a class="l" href="#people">People</a>
-      <a class="l" href="#pricing">Prices</a>
-      <a class="l" href="#expect">FAQ</a>
-      <a class="l" href="#latest">Wildlife</a>
-      <a class="l" href="#wild-pockets">Wild Pockets</a>
-      <a class="l" href="#about">About</a>
-      <button class="theme" type="button" id="themeBtn" aria-label="Switch light or dark mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
-      </button>
-      <a class="sub" href="#contact"><span class="dot" aria-hidden="true"></span>Book</a>
-    </nav>
-  </div>
+  <a class="sc" href="#contents">Contents</a>
+  <a class="brand" href="#top" aria-label="Zachery Seymour, home"><span class="z">Zachery</span><span class="s">SEYMOUR</span></a>
+  <span class="topr">
+    <button class="theme" type="button" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+    <a class="sc" href="#contact"><span class="long">Book a session</span><span class="short">Book</span></a>
+  </span>
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div class="text">
-      <p class="label">Zachery Seymour Photography</p>
-      <h1 class="display">Family portraits that wait <em>for the real moment.</em></h1>
-      <p class="lede">I photograph people the way I photograph wildlife: patiently. Family, couples and senior sessions, headshots, small events and team picture days in Central Florida.</p>
-      <div class="cta">
-        <a class="btn solid" href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a>
-      </div>
-      <p class="micro"><span class="nw">I reply the same day or the next</span> &nbsp;·&nbsp; <span class="nw">Air Force veteran</span></p>
-      <a class="launch-strip" href="#pricing" data-launch-strip><span class="pips" data-pips aria-hidden="true"></span><span data-launch-strip-text>Launch rate: 5 of 5 family sessions left at $199</span></a>
-      <a class="launch-strip mini-strip" href="#minis" data-mini-strip><span class="pips" data-mini-strip-pips aria-hidden="true"></span><span data-mini-strip-text>Valentine's minis, Feb 6: 6 of 6 slots left</span></a>
-      <a class="seeprices" href="#pricing" data-see-prices hidden>See prices</a>
-    </div>
-    <figure class="frame" style="--ar:calc(1800/1013)" data-info='{"t": "Angler at Sunrise"}'>
-      <button class="frame-open" type="button" aria-label="View Angler at Sunrise larger">
-        <img src="angler-sunrise.jpg" srcset="angler-sunrise-1000.jpg 1000w, angler-sunrise-1200.jpg 1200w, angler-sunrise.jpg 1800w" sizes="(max-width:860px) 100vw, 58vw" width="1800" height="1013" alt="A fishing boat in silhouette crosses a golden lake at sunrise, framed by dark tree trunks and hanging leaves" fetchpriority="high">
-      </button>
-      <figcaption><span class="ttl">Angler at Sunrise</span></figcaption>
-    </figure>
-  </div>
+
+<section class="title">
+  <h1 class="wm-big"><span class="z">Zachery</span><span class="s">SEYMOUR</span></h1>
+  <p class="lede">Family portraits in Central Florida, made the way I make wildlife pictures: by waiting.</p>
+  <span class="seal" aria-hidden="true"></span>
+  <p class="meta">I reply the same day or the next &nbsp;·&nbsp; Air Force veteran</p>
+  <p class="notes">
+    <a href="#prices" data-launch-strip><span class="pips" data-pips aria-hidden="true"></span><span data-launch-strip-text>Launch rate: 5 of 5 family sessions left at $199</span></a>
+    <a href="#seasonal" data-mini-strip><span class="pips" data-mini-strip-pips aria-hidden="true"></span><span data-mini-strip-text>Valentine's minis, Feb 6: 6 of 6 slots left</span></a>
+    <a class="seeprices" href="#prices" data-see-prices hidden>See prices</a>
+  </p>
 </section>
 
-<section class="block" id="people">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">People</p>
-        <h2>Practice day, <em>between the plays.</em></h2>
-      </div>
-      <div>
-        <p class="body" style="margin-top:8px">A youth football practice: the catches, the glances, and the coaching in between. Shared with signed parent releases. The same eye goes into every family session, headshot and team picture day.</p>
-      </div>
-    </div>
-    <div class="rows">
+<section class="plate-wrap"><figure class="frame plate-full" style="--ar:calc(1800/1013)" data-info='{"t": "Angler at Sunrise"}'>
+  <button class="frame-open" type="button" aria-label="View Angler at Sunrise larger">
+    <img src="angler-sunrise.jpg" srcset="angler-sunrise-1000.jpg 1000w, angler-sunrise-1200.jpg 1200w, angler-sunrise.jpg 1800w" sizes="(max-width:1240px) 100vw, 1240px" width="1800" height="1013" alt="A fishing boat in silhouette crosses a golden lake at sunrise, framed by dark tree trunks and hanging leaves" fetchpriority="high">
+  </button>
+  <figcaption><span class="ttl">The wait.</span></figcaption>
+</figure></section>
+
+<section class="chapter prose">
+  <h2>Most of a photograph is patience.</h2>
+  <p>I spent a year of lunch breaks photographing one park. Herons taught me to stop forcing the shot and wait for it.</p>
+  <p>That is how a family session works with me: one relaxed hour, no stiff poses, 25+ edited images, and a sneak peek within 72 hours. Couples, seniors, headshots, small events and team picture days too.</p>
+  <a class="ask" href="#contact">Check my date</a>
+</section>
+
+<nav class="chapter contents" id="contents" aria-label="Contents">
+  <p class="sc">Contents</p>
+  <ol>
+    <li><a href="#people"><span>People</span><i>Between the plays</i></a></li>
+    <li><a href="#seasonal"><span>This season</span><i>Valentine's minis and gifts</i></a></li>
+    <li><a href="#prices"><span>Prices</span><i>Clear, and on the page</i></a></li>
+    <li><a href="#latest"><span>Wildlife</span><i>One morning, one long wait</i></a></li>
+    <li><a href="#wild-pockets"><span>Wild Pockets</span><i>One park, a year of lunches</i></a></li>
+    <li><a href="#gallery"><span>Gallery</span><i>Frames from the field</i></a></li>
+    <li><a href="#expect"><span>What to expect</span><i>Booking, start to gallery</i></a></li>
+    <li><a href="#about"><span>About</span><i>The person behind the camera</i></a></li>
+    <li><a href="#contact"><span>Book a session</span><i>Check my date</i></a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="people">
+  <header class="chead"><p class="sc">I &nbsp;·&nbsp; People</p><h2>Between the plays.</h2>
+  <p class="intro">A youth football practice: the catches, the glances, and the coaching in between. Shared with signed parent releases.</p></header>
+  <div class="rows">
 <div class="row"><figure class="frame " style="--ar:1.2498" data-info="{&quot;t&quot;: &quot;Full Flight&quot;}">
   <button class="frame-open" type="button" aria-label="View Full Flight larger">
     <img src="full-flight.jpg" srcset="full-flight-1000.jpg 1000w, full-flight-1200.jpg 1200w, full-flight.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 33vw, 400px" width="1800" height="1440" alt="A young receiver fully airborne across a turf field, arms stretched toward a football arriving from the right" loading="lazy" decoding="async">
@@ -600,229 +358,50 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <figcaption><span class="ttl">Fingertips</span></figcaption>
 </figure></div>
     </div>
-    <div class="nudge"><p>Planning a family session or a team picture day?</p><a href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a></div>
-  </div>
+  <p class="aside">Planning a family session or a team picture day? <a href="#contact">Check my date</a></p>
 </section>
 
-
-<section class="block" id="seasonal">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">Seasonal</p>
-        <h2>On the calendar, <em>for a short while.</em></h2>
-      </div>
-      <div>
-        <p class="body" style="margin-top:8px">Dated sessions with a real number of slots, plus sessions you can give as a gift. When the slots are gone, they're gone.</p>
-      </div>
-    </div>
-    <div class="offers">
-      <div class="offer" id="minis" data-mini>
-        <p class="label">Valentine's minis</p>
-        <h3>Saturday, February 6</h3>
-        <p class="oprice">$125<small>per family</small></p>
-        <p>20 minutes in late-afternoon and golden-hour light, up to 6 people from one household, and 10 edited images in your gallery by February 13. Paid in full to book. Rain date Sunday, February 7.</p>
-        <div class="pips" data-mini-pips aria-hidden="true"></div>
-        <p class="count" data-mini-count>6 of 6 slots left</p>
-        <a class="btn solid" href="#contact" data-pick="mini"><span class="dot" aria-hidden="true"></span>Book a slot</a>
-      </div>
-      <div class="offer" id="gift">
-        <p class="label">Gift certificates</p>
-        <h3>Give a session</h3>
-        <p class="oprice">$125 to $250</p>
-        <p>A mini session ($125), a headshot ($150) or a family session ($250), with a printable certificate you can wrap. It never expires, it can go toward any session, and they pick the date.</p>
-        <a class="btn solid" href="#contact" data-pick="gift"><span class="dot" aria-hidden="true"></span>Order a gift</a>
-      </div>
-    </div>
-  </div>
+<section class="chapter prose" id="seasonal">
+  <header class="chead"><p class="sc">II &nbsp;·&nbsp; This season</p><h2>For a short while.</h2></header>
+  <article class="entry" id="minis" data-mini>
+    <p class="sc red">Valentine's minis</p>
+    <h3>Saturday, February 6 <span class="amt">$125</span></h3>
+    <p>Twenty minutes in late-afternoon and golden-hour light, up to six people from one household, and ten edited images in your gallery by February 13. Paid in full to book. Rain date Sunday, February 7.</p>
+    <p class="count"><span class="pips" data-mini-pips aria-hidden="true"></span><span data-mini-count>6 of 6 slots left</span></p>
+    <a class="ask" href="#contact" data-pick="mini">Book a slot</a>
+  </article>
+  <article class="entry" id="gift">
+    <p class="sc">Gift certificates</p>
+    <h3>Give a session <span class="amt">$125 to $250</span></h3>
+    <p>A mini session ($125), a headshot ($150) or a family session ($250), with a printable certificate you can wrap. It never expires, it can go toward any session, and they pick the date.</p>
+    <a class="ask" href="#contact" data-pick="gift">Order a gift</a>
+  </article>
 </section>
 
-<section class="block" id="pricing">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">Prices</p>
-        <h2>Clear prices, <em>no surprises.</em></h2>
-      </div>
-      <div>
-        <p class="body" style="margin-top:8px">An agreement and a retainer reserve your date: 30% for sessions, 50% for events. Every gallery comes with a personal print release, and travel within 30 miles is included.</p>
-      </div>
-    </div>
-    <div class="launch" id="launch">
-      <div>
-        <p class="label">Launch rate</p>
-        <h3>First 5 new clients</h3>
-        <p class="lprice">$199</p>
-        <p class="lthen">per family session for my first five new clients, then $250.</p>
-        <p>Same hour, same 25+ edited images, same private gallery. When the five are booked, the launch rate ends.</p>
-      </div>
-      <div class="spots">
-        <div class="pips" data-pips aria-hidden="true"></div>
-        <div class="count" data-launch-count>5 of 5 spots left</div>
-        <a class="btn" href="#contact" data-pick="launch">Claim a spot</a>
-        <a class="ltel" href="sms:+13212748672">or text (321) 274-8672</a>
-        <p class="lnote">Free weather reschedule, called up to 2 hours before.</p>
-      </div>
-    </div>
-    <div class="prices">
-      <div class="pgroup">
-        <p class="label">Portraits</p>
-        <div class="pitem"><h3>Family or couples</h3><span class="amt">$250</span></div>
-        <p class="pdet">1 hour, 1 location, 25+ edited images. Sneak peek within 72 hours, full gallery within 14 days.</p>
-        <div class="pitem"><h3>Senior session</h3><span class="amt">$275</span></div>
-        <p class="pdet">1 hour, 2 outfits, 30+ edited images. Same delivery as other portraits.</p>
-        <div class="pitem"><h3>Proposal</h3><span class="amt">$150</span></div>
-        <p class="pdet">I stay out of sight for the question, then a 15-minute portrait session for the two of you. 15+ edited images within 7 days.</p>
-      </div>
-      <div class="pgroup">
-        <p class="label">Headshots</p>
-        <div class="pitem"><h3>Individual</h3><span class="amt">$150</span></div>
-        <p class="pdet">30 minutes, indoors or out, 2 retouched finals within 14 days.</p>
-      </div>
-      <div class="pgroup">
-        <p class="label">Events</p>
-        <div class="pitem"><h3>Small events</h3><span class="amt">$150<small>/ hour</small></span></div>
-        <p class="pdet">Birthdays, showers, church, nonprofit and evening business events. 2-hour minimum, full gallery within 7 days.</p>
-      </div>
-      <div class="pgroup">
-        <p class="label">Youth team picture days</p>
-        <div class="pitem"><h3>Per athlete</h3><span class="amt">$35</span></div>
-        <p class="pdet">3 poses plus the team photo, delivered within 10 days. Parents prepay through one link, the coach portrait is free, and it costs the team nothing.</p>
-      </div>
-    </div>
+<section class="chapter prose" id="prices">
+  <header class="chead"><p class="sc">III &nbsp;·&nbsp; Prices</p><h2>Clear, and on the page.</h2>
+  <p class="intro">An agreement and a retainer reserve your date: 30% for sessions, 50% for events. Every gallery comes with a personal print release, and travel within 30 miles is included.</p></header>
+  <div class="launch" id="launch">
+    <p class="sc red">A note on the first five</p>
+    <p class="lnote-big">$199 per family session for my first five new clients, then $250. Same hour, same 25+ edited images, same private gallery.</p>
+    <p class="count"><span class="pips" data-pips aria-hidden="true"></span><span data-launch-count>5 of 5 spots left</span></p>
+    <a class="ask" href="#contact" data-pick="launch">Claim a spot</a>
   </div>
+  <dl class="index">
+    <div><dt>Family or couples</dt><dd class="p">$250</dd><dd class="d">One hour, one location, 25+ edited images. Sneak peek within 72 hours, full gallery within 14 days.</dd></div>
+    <div><dt>Senior session</dt><dd class="p">$275</dd><dd class="d">One hour, two outfits, 30+ edited images.</dd></div>
+    <div><dt>Proposal</dt><dd class="p">$150</dd><dd class="d">I stay out of sight for the question, then a 15-minute portrait session for the two of you. 15+ edited images within 7 days.</dd></div>
+    <div><dt>Headshot</dt><dd class="p">$150</dd><dd class="d">Thirty minutes, indoors or out, two retouched finals within 14 days.</dd></div>
+    <div><dt>Small events</dt><dd class="p">$150 an hour</dd><dd class="d">Birthdays, showers, church, nonprofit and evening business events. Two-hour minimum, full gallery within 7 days.</dd></div>
+    <div><dt>Youth team picture day</dt><dd class="p">$35 per athlete</dd><dd class="d">Three poses plus the team photo within 10 days. Parents prepay through one link, the coach portrait is free, and it costs the team nothing.</dd></div>
+  </dl>
+  <p class="aside">Free weather reschedule, called up to 2 hours before. <a href="#contact">Check my date</a></p>
 </section>
 
-<section class="block" id="contact">
-  <div class="wrap book">
-    <div class="bhead">
-      <p class="label">Now booking</p>
-      <h2>Check <em>my date.</em></h2>
-    </div>
-    <div class="bsteps">
-      <ol class="steps">
-        <li><div><h3>Tell me your date</h3><p>Send the short form, or text or call. I reply the same day or the next with availability.</p></div></li>
-        <li><div><h3>Reserve it</h3><p>A short agreement and a retainer hold your date: 30% for sessions, 50% for events, paid by card, debit or bank transfer through a secure invoice.</p></div></li>
-        <li><div><h3>Get your photos</h3><p>A sneak peek within 72 hours and the full gallery within 14 days, with a personal print release. Events arrive within 7 days.</p></div></li>
-      </ol>
-      <p class="body" style="margin-top:26px">Questions first? See <a class="inline-link" href="#expect">what to expect</a>.</p>
-    </div>
-    <div class="bform">
-      <form class="form" id="inquire" novalidate>
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-type">What are you booking?</label>
-          <select id="f-type" name="type" required>
-            <option value="">Choose one</option>
-            <option value="launch" data-launch-option>Family session, launch rate ($199)</option>
-            <option>Family or couples session</option>
-            <option value="mini" data-mini-option>Valentine's mini session, Feb 6 ($125)</option>
-            <option value="gift">Gift certificate</option>
-            <option>Senior session</option>
-            <option>Proposal</option>
-            <option>Headshot</option>
-            <option>Small event</option>
-            <option>Youth team picture day</option>
-            <option>Something else</option>
-          </select></div>
-        <div class="field"><label for="f-date">Date <small>or a few options</small></label><input id="f-date" name="date" type="text" placeholder="A Saturday in March, or flexible" required></div>
-        <div class="field"><label for="f-people">How many people? <small>optional</small></label><input id="f-people" name="people" type="text" inputmode="numeric" placeholder="4"></div>
-        <div class="field full"><label for="f-notes">Anything else? <small>optional</small></label><textarea id="f-notes" name="notes" placeholder="The occasion, a location you like, questions"></textarea></div>
-        <div class="full cta">
-          <button class="btn solid" type="button" data-send="email"><span class="dot" aria-hidden="true"></span>Send by email</button>
-          <button class="btn line" type="button" data-send="text">Send by text</button>
-        </div>
-        <p class="fmsg full" id="f-msg" role="status" aria-live="polite"></p>
-        <p class="fnote full">This opens your own email or texting app with your answers filled in, so you can check them before anything is sent. Nothing is stored on this site. No mail app? <button type="button" data-send="copy">Copy the message</button> and send it to Zachseymourphotos@gmail.com.</p>
-      </form>
-      <div class="direct">
-        <p class="label" style="margin-bottom:0">Or reach me directly</p>
-        <div class="cta">
-          <a class="btn solid" href="mailto:Zachseymourphotos@gmail.com"><span class="dot" aria-hidden="true"></span>Zachseymourphotos@gmail.com</a>
-          <a class="btn line" href="sms:+13212748672">Text (321) 274-8672</a>
-          <a class="btn line" href="tel:+13212748672">Call (321) 274-8672</a>
-          <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="expect">
-  <div class="wrap split">
-    <div>
-      <p class="label">What to expect</p>
-      <h2>Booking, <em>start to gallery.</em></h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>What do you photograph?</summary>
-        <div class="a"><p>Portraits (individuals, couples, families and seniors), proposals, seasonal mini sessions, headshots, small events like birthdays, showers, church, nonprofit and evening business events, and youth team picture days.</p></div>
-      </details>
-      <details>
-        <summary>Can you photograph a proposal?</summary>
-        <div class="a"><p>Yes. We plan the spot and the timing together ahead of time, I stay out of sight until the question, and then the two of you get a short portrait session right there. I keep everything quiet until the big moment.</p></div>
-      </details>
-      <details>
-        <summary>How do gift certificates work?</summary>
-        <div class="a"><p>Choose a mini session, a headshot or a family session in the <a class="inline-link" href="#contact">booking form</a>. I send a secure invoice, and once it's paid you get a printable certificate with a code. It never expires, it can go toward any session at its full value, and the person you give it to picks the date.</p></div>
-      </details>
-      <details>
-        <summary>How do mini sessions work?</summary>
-        <div class="a"><p>Mini sessions are 20 minutes, back to back, at one location on a set day, with 10 edited images. They're paid in full to book and aren't refundable, but you can move to another open slot that day or pass yours to another family up to 24 hours before. If the weather turns, every session moves to the rain date at the same time.</p></div>
-      </details>
-      <details>
-        <summary>How do I book?</summary>
-        <div class="a"><p>Use the <a class="inline-link" href="#contact">booking form</a>, or email or text me with the date, the kind of shoot and how many people. I reply the same day or the next with availability. A short agreement and a retainer (30% for sessions, 50% for events) reserve your date; the balance is due before your gallery is delivered.</p></div>
-      </details>
-      <details>
-        <summary>How do I pay?</summary>
-        <div class="a"><p>Through a secure online invoice, by credit or debit card or bank transfer. The retainer and the balance are both paid the same way, and you get a receipt for each.</p></div>
-      </details>
-      <details>
-        <summary>When do I get my photos?</summary>
-        <div class="a"><p>Sessions get a sneak peek within 72 hours and the full gallery within 14 days. Events are delivered within 7 days and team picture days within 10. Photos arrive in a private online gallery with full-resolution downloads. Galleries stay online for 60 days, so download them when they arrive.</p></div>
-      </details>
-      <details>
-        <summary>What if it rains?</summary>
-        <div class="a"><p>Outdoor sessions reschedule free for weather. I watch the forecast and make the call up to 2 hours before, so you're never guessing.</p></div>
-      </details>
-      <details>
-        <summary>What should we wear?</summary>
-        <div class="a"><p>Solid or muted colors and no large logos. For groups, coordinate rather than match: a shared palette reads better than identical shirts.</p></div>
-      </details>
-      <details>
-        <summary>Can you suggest a location?</summary>
-        <div class="a"><p>Yes. Tell me the feel you want and I'll suggest a few spots with good light for your time of day. Some places charge a fee or need permission for photos. Those fees are yours, and I'll flag them before you book so there are no surprises.</p></div>
-      </details>
-      <details>
-        <summary>Can I print the photos?</summary>
-        <div class="a"><p>Yes. Every gallery comes with a personal print release, so you can print at any lab and share them on your own social media.</p></div>
-      </details>
-      <details>
-        <summary>How do you handle photos of kids?</summary>
-        <div class="a"><p>A parent or guardian stays for the whole session. Children's names, schools, teams and locations are never posted with any photo, and nothing showing a child goes online without a signed parent release. Galleries with kids in them are password protected.</p></div>
-      </details>
-      <details>
-        <summary>Do you travel?</summary>
-        <div class="a"><p>I'm based in Central Florida, and travel within 30 miles is included. Farther is fine too; I'll quote the mileage before you book.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="latest">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">Wildlife</p>
-        <h2>One morning, <em>one long wait.</em></h2>
-      </div>
-      <div>
-        <p class="lede" style="margin-top:4px">Wildlife and early light, found in the gaps of an ordinary week.</p>
-        <p class="body">This set is a single Florida dawn spent waiting on an osprey, and everything that turned up around the wait. Select any photograph to view it full size.</p>
-      </div>
-    </div>
-    <div class="rows">
+<section class="chapter" id="latest">
+  <header class="chead"><p class="sc">IV &nbsp;·&nbsp; Wildlife</p><h2>One morning, one long wait.</h2>
+  <p class="intro">A single Florida dawn spent waiting on an osprey, and everything that turned up around the wait.</p></header>
+  <div class="rows">
 <div class="row"><figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Eye Contact&quot;}">
   <button class="frame-open" type="button" aria-label="View Eye Contact larger">
     <img src="osprey-eye-contact.jpg" srcset="osprey-eye-contact-1000.jpg 1000w, osprey-eye-contact-1200.jpg 1200w, osprey-eye-contact.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 63vw, 750px" width="1800" height="771" alt="An osprey soaring overhead with its wings fully spread against a clear blue sky, looking straight down at the camera" loading="lazy" decoding="async">
@@ -872,25 +451,13 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <figcaption><span class="ttl">Anhinga, Wings Open</span></figcaption>
 </figure></div>
     </div>
-    <div class="nudge"><p>The same patience, pointed at your family.</p><a href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a></div>
-</div>
+  <p class="aside">The same patience, pointed at your family. <a href="#contact">Check my date</a></p>
 </section>
 
-<section class="block" id="wild-pockets">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">Flagship series</p>
-        <h2 class="series-title">Wild Pockets</h2>
-        <p class="series-sub">One park &nbsp;·&nbsp; A year of lunches</p>
-      </div>
-      <div>
-        <p class="lede">For two years I walked the same stretch of sidewalk every day and fell for the small changes. Wild Pockets brings that habit back with a camera.</p>
-        <p class="body">One park, wild pockets surrounded by mankind: herons working the water's edge, a squirrel with somebody's bread, a stranger on a dock, a man who hauled a keyboard out under an oak. Each season, taken for what it is. The series is becoming a book.</p>
-        <ul class="facts"><li>Three lunches a week</li><li>Thirty minutes each</li><li>One year</li></ul>
-      </div>
-    </div>
-    <div class="rows">
+<section class="chapter" id="wild-pockets">
+  <header class="chead"><p class="sc">V &nbsp;·&nbsp; Wild Pockets</p><h2>One park, a year of lunches.</h2>
+  <p class="intro">For two years I walked the same stretch of sidewalk every day and fell for the small changes. Wild Pockets brings that habit back with a camera: herons working the water's edge, a squirrel with somebody's bread, a stranger on a dock, a man who hauled a keyboard out under an oak. Three lunches a week, thirty minutes each, one year. The series is becoming a book.</p></header>
+  <div class="rows">
 <div class="row"><figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Squirrel Throne&quot;}">
   <button class="frame-open" type="button" aria-label="View Squirrel Throne larger">
     <img src="squirrel-throne.jpg" srcset="squirrel-throne-1000.jpg 1000w, squirrel-throne-1200.jpg 1200w, squirrel-throne.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1202" alt="A gray squirrel sitting in the hollow of a tree trunk, holding a piece of bread, the bark rings circling around it" loading="lazy" decoding="async">
@@ -970,22 +537,12 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <figcaption><span class="ttl">Deck Gap</span></figcaption>
 </figure></div>
     </div>
-    <div class="nudge"><p>Ready to be in the frame yourself?</p><a href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a></div>
-  </div>
 </section>
 
-<section class="block" id="gallery">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="label">Gallery</p>
-        <h2>Frames from <em>the field.</em></h2>
-      </div>
-      <div>
-        <p class="body" style="margin-top:8px">Finished work from outside the series. Select any photograph to view it full size.</p>
-      </div>
-    </div>
-    <div class="rows">
+<section class="chapter" id="gallery">
+  <header class="chead"><p class="sc">VI &nbsp;·&nbsp; Gallery</p><h2>Frames from the field.</h2>
+  <p class="intro">Finished work from outside the series.</p></header>
+  <div class="rows">
 <div class="row"><figure class="frame " style="--ar:0.7500" data-info="{&quot;t&quot;: &quot;Pileated Woodpecker&quot;}">
   <button class="frame-open" type="button" aria-label="View Pileated Woodpecker larger">
     <img src="woodpecker.jpg" srcset="woodpecker-1000.jpg 1000w, woodpecker-1200.jpg 1200w, woodpecker.jpg 1350w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 19vw, 230px" width="1350" height="1800" alt="A pileated woodpecker with a red crest clinging to a weathered tree trunk beside green leaves" loading="lazy" decoding="async">
@@ -1023,45 +580,124 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <figcaption><span class="ttl">Water Hyacinth</span></figcaption>
 </figure></div>
     </div>
-  </div>
 </section>
 
-<section class="block" id="about">
-  <div class="wrap split">
-    <div>
-      <p class="label">About</p>
-      <h2>Zachery <em>Seymour</em></h2>
-      <img class="mark logo ink" src="logo-ink.png" width="249" height="256" alt="">
-      <img class="mark logo light" src="logo-light.png" width="249" height="256" alt="">
+<section class="chapter prose" id="expect">
+  <header class="chead"><p class="sc">VII &nbsp;·&nbsp; What to expect</p><h2>Booking, start to gallery.</h2></header>
+  <div class="faq">
+      <details>
+        <summary>What do you photograph?</summary>
+        <div class="a"><p>Portraits (individuals, couples, families and seniors), proposals, seasonal mini sessions, headshots, small events like birthdays, showers, church, nonprofit and evening business events, and youth team picture days.</p></div>
+      </details>
+      <details>
+        <summary>Can you photograph a proposal?</summary>
+        <div class="a"><p>Yes. We plan the spot and the timing together ahead of time, I stay out of sight until the question, and then the two of you get a short portrait session right there. I keep everything quiet until the big moment.</p></div>
+      </details>
+      <details>
+        <summary>How do gift certificates work?</summary>
+        <div class="a"><p>Choose a mini session, a headshot or a family session in the <a class="inline-link" href="#contact">booking form</a>. I send a secure invoice, and once it's paid you get a printable certificate with a code. It never expires, it can go toward any session at its full value, and the person you give it to picks the date.</p></div>
+      </details>
+      <details>
+        <summary>How do mini sessions work?</summary>
+        <div class="a"><p>Mini sessions are 20 minutes, back to back, at one location on a set day, with 10 edited images. They're paid in full to book and aren't refundable, but you can move to another open slot that day or pass yours to another family up to 24 hours before. If the weather turns, every session moves to the rain date at the same time.</p></div>
+      </details>
+      <details>
+        <summary>How do I book?</summary>
+        <div class="a"><p>Use the <a class="inline-link" href="#contact">booking form</a>, or email or text me with the date, the kind of shoot and how many people. I reply the same day or the next with availability. A short agreement and a retainer (30% for sessions, 50% for events) reserve your date; the balance is due before your gallery is delivered.</p></div>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <div class="a"><p>Through a secure online invoice, by credit or debit card or bank transfer. The retainer and the balance are both paid the same way, and you get a receipt for each.</p></div>
+      </details>
+      <details>
+        <summary>When do I get my photos?</summary>
+        <div class="a"><p>Sessions get a sneak peek within 72 hours and the full gallery within 14 days. Events are delivered within 7 days and team picture days within 10. Photos arrive in a private online gallery with full-resolution downloads. Galleries stay online for 60 days, so download them when they arrive.</p></div>
+      </details>
+      <details>
+        <summary>What if it rains?</summary>
+        <div class="a"><p>Outdoor sessions reschedule free for weather. I watch the forecast and make the call up to 2 hours before, so you're never guessing.</p></div>
+      </details>
+      <details>
+        <summary>What should we wear?</summary>
+        <div class="a"><p>Solid or muted colors and no large logos. For groups, coordinate rather than match: a shared palette reads better than identical shirts.</p></div>
+      </details>
+      <details>
+        <summary>Can you suggest a location?</summary>
+        <div class="a"><p>Yes. Tell me the feel you want and I'll suggest a few spots with good light for your time of day. Some places charge a fee or need permission for photos. Those fees are yours, and I'll flag them before you book so there are no surprises.</p></div>
+      </details>
+      <details>
+        <summary>Can I print the photos?</summary>
+        <div class="a"><p>Yes. Every gallery comes with a personal print release, so you can print at any lab and share them on your own social media.</p></div>
+      </details>
+      <details>
+        <summary>How do you handle photos of kids?</summary>
+        <div class="a"><p>A parent or guardian stays for the whole session. Children's names, schools, teams and locations are never posted with any photo, and nothing showing a child goes online without a signed parent release. Galleries with kids in them are password protected.</p></div>
+      </details>
+      <details>
+        <summary>Do you travel?</summary>
+        <div class="a"><p>I'm based in Central Florida, and travel within 30 miles is included. Farther is fine too; I'll quote the mileage before you book.</p></div>
+      </details>
     </div>
-    <div>
-      <p class="lede">I'm a Florida native and an Air Force veteran, and I learned to see by photographing wildlife: herons at the water's edge, the first hour of sun, the small things most people walk past.</p>
-      <p class="body">Wildlife taught me to wait for the moment instead of forcing it, and that is how I photograph people. I'm a husband and a dad in a busy house, so I know what it takes to get everyone out the door, and I keep sessions relaxed and unhurried. I keep the surroundings in the frame, too, because the place is half the story.</p>
-      <p class="body">I'm also building a photography channel about making pictures in the margins of a full week. The first episodes arrive in early 2027 at <a class="inline-link" href="https://www.youtube.com/@zacheryseymour" rel="noopener">youtube.com/@zacheryseymour</a>.</p>
-      <ul class="gear" aria-label="Gear I own">
-        <li><span>Sony a6700</span><span>Main body</span></li>
-        <li><span>Sony ZV-E10</span><span>Second body</span></li>
-        <li><span>Tamron 70-300mm</span><span>Wildlife</span></li>
-        <li><span>Sony 18-105mm f/4 G</span><span>Walkaround</span></li>
-        <li><span>Sony 35mm f/1.8</span><span>Low light</span></li>
-        <li><span>Viltrox 56mm f/1.2 Pro</span><span>Portraits</span></li>
-        <li><span>Sony 16-50mm</span><span>Wide</span></li>
-        <li><span>Godox V860III flash</span><span>Event lighting</span></li>
-        <li><span>iPhone 16 Pro Max</span><span>ProRAW skies</span></li>
-        <li><span>Insta360 Luna Ultra</span><span>Filming</span></li>
-        <li><span>GoPro HERO7 Black</span><span>Point of view</span></li>
-      </ul>
-    </div>
+</section>
+
+<section class="chapter prose" id="about">
+  <header class="chead"><p class="sc">VIII &nbsp;·&nbsp; About</p><h2>The person behind the camera.</h2></header>
+  <!-- About photo slot: when Zach's golden-hour portrait is ready, add
+       <figure class="frame about-photo" ...> here (4:5 works best). -->
+  <p class="lede-left">I'm a Florida native and an Air Force veteran, and I learned to see by photographing wildlife: herons at the water's edge, the first hour of sun, the small things most people walk past.</p>
+  <p>Wildlife taught me to wait for the moment instead of forcing it, and that is how I photograph people. I'm a husband and a dad in a busy house, so I know what it takes to get everyone out the door, and I keep sessions relaxed and unhurried. I keep the surroundings in the frame, too, because the place is half the story.</p>
+  <p>I'm also building a photography channel about making pictures in the margins of a full week. The first episodes arrive in early 2027 at <a href="https://www.youtube.com/@zacheryseymour" rel="noopener">youtube.com/@zacheryseymour</a>.</p>
+</section>
+
+<section class="chapter" id="contact">
+  <header class="chead center"><p class="sc">IX &nbsp;·&nbsp; Book a session</p><h2>Check my date.</h2>
+  <p class="intro">Send the short form, or text or call. I reply the same day or the next with availability. A short agreement and a retainer hold your date, paid by card or bank transfer through a secure invoice.</p></header>
+  <div class="bform">
+  <form class="form" id="inquire" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-type">What are you booking?</label>
+          <select id="f-type" name="type" required>
+            <option value="">Choose one</option>
+            <option value="launch" data-launch-option>Family session, launch rate ($199)</option>
+            <option>Family or couples session</option>
+            <option value="mini" data-mini-option>Valentine's mini session, Feb 6 ($125)</option>
+            <option value="gift">Gift certificate</option>
+            <option>Senior session</option>
+            <option>Proposal</option>
+            <option>Headshot</option>
+            <option>Small event</option>
+            <option>Youth team picture day</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="field"><label for="f-date">Date <small>or a few options</small></label><input id="f-date" name="date" type="text" placeholder="A Saturday in March, or flexible" required></div>
+        <div class="field"><label for="f-people">How many people? <small>optional</small></label><input id="f-people" name="people" type="text" inputmode="numeric" placeholder="4"></div>
+        <div class="field full"><label for="f-notes">Anything else? <small>optional</small></label><textarea id="f-notes" name="notes" placeholder="The occasion, a location you like, questions"></textarea></div>
+        <div class="full cta">
+          <button class="btn solid" type="button" data-send="email"><span class="dot" aria-hidden="true"></span>Send by email</button>
+          <button class="btn line" type="button" data-send="text">Send by text</button>
+        </div>
+        <p class="fmsg full" id="f-msg" role="status" aria-live="polite"></p>
+        <p class="fnote full">This opens your own email or texting app with your answers filled in, so you can check them before anything is sent. Nothing is stored on this site. No mail app? <button type="button" data-send="copy">Copy the message</button> and send it to Zachseymourphotos@gmail.com.</p>
+      </form>
+  <div class="direct">
+        <p class="label" style="margin-bottom:0">Or reach me directly</p>
+        <div class="cta">
+          <a class="btn solid" href="mailto:Zachseymourphotos@gmail.com"><span class="dot" aria-hidden="true"></span>Zachseymourphotos@gmail.com</a>
+          <a class="btn line" href="sms:+13212748672">Text (321) 274-8672</a>
+          <a class="btn line" href="tel:+13212748672">Call (321) 274-8672</a>
+          <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
+        </div>
+      </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <span class="wm"><span class="z">Zachery</span><span class="s">SEYMOUR</span></span>
-    <small>© 2026 Zachery Seymour Photography. All photographs © Zachery Seymour; not for reuse without permission.<br><a href="https://www.instagram.com/zachseymourphotos/" rel="noopener" style="color:inherit">Instagram @zachseymourphotos</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@zacheryseymour" rel="noopener" style="color:inherit">YouTube @zacheryseymour</a> &nbsp;·&nbsp; Made in micro pockets of time.</small>
-  </div>
+<footer class="colophon">
+  <p class="z">Zachery</p><p class="s">SEYMOUR</p>
+  <p class="sc">Colophon</p>
+  <p>Photographed on a Sony a6700 and ZV-E10 with Sony 35mm f/1.8, Viltrox 56mm f/1.2, Sony 18-105mm f/4, Sony 16-50mm and Tamron 70-300mm lenses, a Godox V860III flash, an iPhone 16 Pro Max, an Insta360 Luna Ultra and a GoPro HERO7.</p>
+  <p>All photographs &copy; Zachery Seymour; not for reuse without permission.<br><a href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@zacheryseymour" rel="noopener">YouTube @zacheryseymour</a></p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
