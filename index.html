@@ -244,6 +244,13 @@ main{counter-reset:plate}
 .colophon p{font-size:16px;color:var(--muted);line-height:1.6}
 .nw{white-space:nowrap}
 
+/* Home title page: the service is the headline */
+.wm-small{margin:0 0 clamp(26px,3.5vw,40px);line-height:1}
+.wm-small .z{display:block;font:400 clamp(34px,4vw,46px)/1 var(--script)}
+.wm-small .s{display:block;font:700 9px/1 var(--sans);letter-spacing:.5em;padding-left:.5em;margin-top:8px}
+.headline{font:italic 500 clamp(40px,6vw,76px)/1.08 var(--serif);margin:0 auto;letter-spacing:-.005em}
+.title .lede{font-style:normal;font-size:clamp(20px,2vw,24px);max-width:26ch;margin-top:22px;color:var(--muted)}
+.tbtn{margin-top:32px}
 /* Wildlife page title */
 .wild-title{font:italic 500 clamp(44px,6vw,72px)/1.1 var(--serif);margin:14px 0 0}
 p.sc,.prose p.sc,.chead p.sc{font-size:11px;line-height:1.4}
@@ -279,10 +286,10 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
 <main id="top">
 
 <section class="title">
-  <h1 class="wm-big"><span class="z">Zachery</span><span class="s">SEYMOUR</span></h1>
-  <p class="lede">Family portraits in Central Florida, made the way I make wildlife pictures: by waiting.</p>
-  <span class="seal" aria-hidden="true"></span>
-  <p class="meta">I reply the same day or the next &nbsp;·&nbsp; Air Force veteran</p>
+  <h1 class="headline">Family portraits<br>in Central Florida.</h1>
+  <p class="lede">Made the way I make wildlife pictures: by waiting for the real moment.</p>
+  <a class="btn solid tbtn" href="#contact"><span class="dot" aria-hidden="true"></span>Check my date</a>
+  <p class="meta"><span class="nw">I reply the same day or the next</span> &nbsp;·&nbsp; <span class="nw">Air Force veteran</span></p>
   <p class="notes">
     <a href="#prices" data-launch-strip><span class="pips" data-pips aria-hidden="true"></span><span data-launch-strip-text>Launch rate: 5 of 5 family sessions left at $199</span></a>
     <a href="#seasonal" data-mini-strip><span class="pips" data-mini-strip-pips aria-hidden="true"></span><span data-mini-strip-text>Valentine's minis, Feb 6: 6 of 6 slots left</span></a>
@@ -310,10 +317,10 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
     <li><a href="#people"><span>People</span><i>Between the plays</i></a></li>
     <li><a href="#seasonal"><span>This season</span><i>Valentine's minis and gifts</i></a></li>
     <li><a href="#prices"><span>Prices</span><i>Clear, and on the page</i></a></li>
-    <li><a href="#latest"><span>Wildlife</span><i>Where the patience comes from</i></a></li>
+    <li><a href="#contact"><span>Book a session</span><i>Check my date</i></a></li>
     <li><a href="#expect"><span>What to expect</span><i>Booking, start to gallery</i></a></li>
     <li><a href="#about"><span>About</span><i>The person behind the camera</i></a></li>
-    <li><a href="#contact"><span>Book a session</span><i>Check my date</i></a></li>
+    <li><a href="#latest"><span>Wildlife</span><i>Where the patience comes from</i></a></li>
     <li><a href="wildlife.html"><span>The wildlife work</span><i>Wild Pockets and more, its own page</i></a></li>
   </ol>
 </nav>
@@ -399,34 +406,46 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <p class="aside">Free weather reschedule, called up to 2 hours before. <a href="#contact">Check my date</a></p>
 </section>
 
-<section class="chapter" id="latest">
-  <header class="chead"><p class="sc">IV &nbsp;·&nbsp; Wildlife</p><h2>Where the patience comes from.</h2>
-  <p class="intro">I learned to see by waiting on herons and ospreys. Four frames here; the full wildlife work, including the Wild Pockets series, has its own page.</p></header>
-  <div class="rows">
-<div class="row"><figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Eye Contact&quot;}">
-  <button class="frame-open" type="button" aria-label="View Eye Contact larger">
-    <img src="osprey-eye-contact.jpg" srcset="osprey-eye-contact-1000.jpg 1000w, osprey-eye-contact-1200.jpg 1200w, osprey-eye-contact.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 63vw, 750px" width="1800" height="771" alt="An osprey soaring overhead with its wings fully spread against a clear blue sky, looking straight down at the camera" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">Eye Contact</span></figcaption>
-</figure><figure class="frame " style="--ar:1.3997" data-info="{&quot;t&quot;: &quot;The Standoff&quot;}">
-  <button class="frame-open" type="button" aria-label="View The Standoff larger">
-    <img src="osprey-standoff.jpg" srcset="osprey-standoff-1000.jpg 1000w, osprey-standoff-1200.jpg 1200w, osprey-standoff.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 37vw, 450px" width="1800" height="1286" alt="Black and white: an osprey perched on a tall bare snag looking down at the camera while a crow on a lower snag faces it across the open sky" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">The Standoff</span></figcaption>
-</figure></div>
-<div class="row"><figure class="frame " style="--ar:0.7722" data-info="{&quot;t&quot;: &quot;Heron and Bluegill&quot;}">
-  <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
-    <img src="heron-bluegill.jpg" srcset="heron-bluegill-1000.jpg 1000w, heron-bluegill-1200.jpg 1200w, heron-bluegill.jpg 1390w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 25vw, 300px" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">Heron and Bluegill</span></figcaption>
-</figure><figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Squirrel Throne&quot;}">
-  <button class="frame-open" type="button" aria-label="View Squirrel Throne larger">
-    <img src="squirrel-throne.jpg" srcset="squirrel-throne-1000.jpg 1000w, squirrel-throne-1200.jpg 1200w, squirrel-throne.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1202" alt="A gray squirrel sitting in the hollow of a tree trunk, holding a piece of bread, the bark rings circling around it" loading="lazy" decoding="async">
-  </button>
-  <figcaption><span class="ttl">Squirrel Throne</span></figcaption>
-</figure></div>
-</div>
-  <p class="aside">More birds, more waiting. <a href="wildlife.html">See the wildlife work</a></p>
+<section class="chapter" id="contact">
+  <header class="chead center"><p class="sc">IV &nbsp;·&nbsp; Book a session</p><h2>Check my date.</h2>
+  <p class="intro">Send the short form, or text or call. I reply the same day or the next with availability. A short agreement and a retainer hold your date, paid by card or bank transfer through a secure invoice.</p></header>
+  <div class="bform">
+  <form class="form" id="inquire" novalidate>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-type">What are you booking?</label>
+          <select id="f-type" name="type" required>
+            <option value="">Choose one</option>
+            <option value="launch" data-launch-option>Family session, launch rate ($199)</option>
+            <option>Family or couples session</option>
+            <option value="mini" data-mini-option>Valentine's mini session, Feb 6 ($125)</option>
+            <option value="gift">Gift certificate</option>
+            <option>Senior session</option>
+            <option>Proposal</option>
+            <option>Headshot</option>
+            <option>Small event</option>
+            <option>Youth team picture day</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="field"><label for="f-date">Date <small>or a few options</small></label><input id="f-date" name="date" type="text" placeholder="A Saturday in March, or flexible" required></div>
+        <div class="field"><label for="f-people">How many people? <small>optional</small></label><input id="f-people" name="people" type="text" inputmode="numeric" placeholder="4"></div>
+        <div class="field full"><label for="f-notes">Anything else? <small>optional</small></label><textarea id="f-notes" name="notes" placeholder="The occasion, a location you like, questions"></textarea></div>
+        <div class="full cta">
+          <button class="btn solid" type="button" data-send="email"><span class="dot" aria-hidden="true"></span>Send by email</button>
+          <button class="btn line" type="button" data-send="text">Send by text</button>
+        </div>
+        <p class="fmsg full" id="f-msg" role="status" aria-live="polite"></p>
+        <p class="fnote full">This opens your own email or texting app with your answers filled in, so you can check them before anything is sent. Nothing is stored on this site. No mail app? <button type="button" data-send="copy">Copy the message</button> and send it to Zachseymourphotos@gmail.com.</p>
+      </form>
+  <div class="direct">
+        <p class="label" style="margin-bottom:0">Or reach me directly</p>
+        <div class="cta">
+          <a class="btn solid" href="mailto:Zachseymourphotos@gmail.com"><span class="dot" aria-hidden="true"></span>Zachseymourphotos@gmail.com</a>
+          <a class="btn line" href="sms:+13212748672">Text (321) 274-8672</a>
+          <a class="btn line" href="tel:+13212748672">Call (321) 274-8672</a>
+          <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
+        </div>
+      </div>
+  </div>
 </section>
 
 <section class="chapter prose" id="expect">
@@ -496,46 +515,34 @@ try{var t=localStorage.getItem("zs-theme");if(t==="light"||t==="dark")document.d
   <p>I'm also building a photography channel about making pictures in the margins of a full week. The first episodes arrive in early 2027 at <a href="https://www.youtube.com/@zacheryseymour" rel="noopener">youtube.com/@zacheryseymour</a>.</p>
 </section>
 
-<section class="chapter" id="contact">
-  <header class="chead center"><p class="sc">VII &nbsp;·&nbsp; Book a session</p><h2>Check my date.</h2>
-  <p class="intro">Send the short form, or text or call. I reply the same day or the next with availability. A short agreement and a retainer hold your date, paid by card or bank transfer through a secure invoice.</p></header>
-  <div class="bform">
-  <form class="form" id="inquire" novalidate>
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-type">What are you booking?</label>
-          <select id="f-type" name="type" required>
-            <option value="">Choose one</option>
-            <option value="launch" data-launch-option>Family session, launch rate ($199)</option>
-            <option>Family or couples session</option>
-            <option value="mini" data-mini-option>Valentine's mini session, Feb 6 ($125)</option>
-            <option value="gift">Gift certificate</option>
-            <option>Senior session</option>
-            <option>Proposal</option>
-            <option>Headshot</option>
-            <option>Small event</option>
-            <option>Youth team picture day</option>
-            <option>Something else</option>
-          </select></div>
-        <div class="field"><label for="f-date">Date <small>or a few options</small></label><input id="f-date" name="date" type="text" placeholder="A Saturday in March, or flexible" required></div>
-        <div class="field"><label for="f-people">How many people? <small>optional</small></label><input id="f-people" name="people" type="text" inputmode="numeric" placeholder="4"></div>
-        <div class="field full"><label for="f-notes">Anything else? <small>optional</small></label><textarea id="f-notes" name="notes" placeholder="The occasion, a location you like, questions"></textarea></div>
-        <div class="full cta">
-          <button class="btn solid" type="button" data-send="email"><span class="dot" aria-hidden="true"></span>Send by email</button>
-          <button class="btn line" type="button" data-send="text">Send by text</button>
-        </div>
-        <p class="fmsg full" id="f-msg" role="status" aria-live="polite"></p>
-        <p class="fnote full">This opens your own email or texting app with your answers filled in, so you can check them before anything is sent. Nothing is stored on this site. No mail app? <button type="button" data-send="copy">Copy the message</button> and send it to Zachseymourphotos@gmail.com.</p>
-      </form>
-  <div class="direct">
-        <p class="label" style="margin-bottom:0">Or reach me directly</p>
-        <div class="cta">
-          <a class="btn solid" href="mailto:Zachseymourphotos@gmail.com"><span class="dot" aria-hidden="true"></span>Zachseymourphotos@gmail.com</a>
-          <a class="btn line" href="sms:+13212748672">Text (321) 274-8672</a>
-          <a class="btn line" href="tel:+13212748672">Call (321) 274-8672</a>
-          <a class="btn line" href="https://www.instagram.com/zachseymourphotos/" rel="noopener">Instagram @zachseymourphotos</a>
-        </div>
-      </div>
-  </div>
+<section class="chapter" id="latest">
+  <header class="chead"><p class="sc">VII &nbsp;·&nbsp; Wildlife</p><h2>Where the patience comes from.</h2>
+  <p class="intro">I learned to see by waiting on herons and ospreys. Four frames here; the full wildlife work, including the Wild Pockets series, has its own page.</p></header>
+  <div class="rows">
+<div class="row"><figure class="frame " style="--ar:2.3346" data-info="{&quot;t&quot;: &quot;Eye Contact&quot;}">
+  <button class="frame-open" type="button" aria-label="View Eye Contact larger">
+    <img src="osprey-eye-contact.jpg" srcset="osprey-eye-contact-1000.jpg 1000w, osprey-eye-contact-1200.jpg 1200w, osprey-eye-contact.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 63vw, 750px" width="1800" height="771" alt="An osprey soaring overhead with its wings fully spread against a clear blue sky, looking straight down at the camera" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Eye Contact</span></figcaption>
+</figure><figure class="frame " style="--ar:1.3997" data-info="{&quot;t&quot;: &quot;The Standoff&quot;}">
+  <button class="frame-open" type="button" aria-label="View The Standoff larger">
+    <img src="osprey-standoff.jpg" srcset="osprey-standoff-1000.jpg 1000w, osprey-standoff-1200.jpg 1200w, osprey-standoff.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 37vw, 450px" width="1800" height="1286" alt="Black and white: an osprey perched on a tall bare snag looking down at the camera while a crow on a lower snag faces it across the open sky" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">The Standoff</span></figcaption>
+</figure></div>
+<div class="row"><figure class="frame " style="--ar:0.7722" data-info="{&quot;t&quot;: &quot;Heron and Bluegill&quot;}">
+  <button class="frame-open" type="button" aria-label="View Heron and Bluegill larger">
+    <img src="heron-bluegill.jpg" srcset="heron-bluegill-1000.jpg 1000w, heron-bluegill-1200.jpg 1200w, heron-bluegill.jpg 1390w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 25vw, 300px" width="1390" height="1800" alt="A great blue heron standing in grass at the water's edge with a bluegill in its bill" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Heron and Bluegill</span></figcaption>
+</figure><figure class="frame " style="--ar:1.4975" data-info="{&quot;t&quot;: &quot;Squirrel Throne&quot;}">
+  <button class="frame-open" type="button" aria-label="View Squirrel Throne larger">
+    <img src="squirrel-throne.jpg" srcset="squirrel-throne-1000.jpg 1000w, squirrel-throne-1200.jpg 1200w, squirrel-throne.jpg 1800w" sizes="(max-width:640px) calc(100vw - 36px), (max-width:1248px) 46vw, 549px" width="1800" height="1202" alt="A gray squirrel sitting in the hollow of a tree trunk, holding a piece of bread, the bark rings circling around it" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span class="ttl">Squirrel Throne</span></figcaption>
+</figure></div>
+</div>
+  <p class="aside">More birds, more waiting. <a href="wildlife.html">See the wildlife work</a></p>
 </section>
 
 </main>
